@@ -5,6 +5,12 @@ description: Use when the user provides a plot summary, scene idea, character re
 
 # Cinematic Video Prompt Engineer
 
+## Project constraints before drafting
+
+Read the active project brief and the scoped skill modules on each prompt-writing task. Keep the prompt instruction language, performed dialogue language, and visible text language distinct. Preserve approved spoken lines, speakers and order. If translating an untranslated script, use the established spoken language and write only the performable line in the prompt. Before timing an action that could change a character's apparent intent, trace motive → visible gesture → consequence. Flag any script-level conflict outside the prompt and avoid inventing quantities, emphasis or behavior that strengthens it.
+
+For serialized clips, the 30-second ceiling applies to each clip. Allocate time by readable action, dialogue and reaction, and cut routine travel once the route and destination are established. Place the cut on a usable visual or acoustic state and pass only the relevant state to the next clip.
+
 ## Optional action specialist
 
 This skill remains fully usable on its own, including complete fight prompts, basic action causality, spatial continuity, dialogue ownership, reference-image use and generated-result repair. Retain and use its existing action rules; no separate action skill is required.
