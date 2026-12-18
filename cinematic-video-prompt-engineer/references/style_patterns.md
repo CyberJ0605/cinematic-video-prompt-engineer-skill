@@ -29,7 +29,7 @@ Use time only when it improves generation clarity.
   - camera moves and reframing needed for large body action
   - final 1-2s breath, sound tail, or bridge hold
 - A short synopsis can still exceed 30s if it contains multiple beats that need to be shown clearly.
-- If the full content cannot breathe within 30s, split by emotional turning point, action phase, location change, or reveal/aftermath boundary. Do not compress by simply speeding up action or removing reaction time.
+- If the full content cannot breathe within the applicable clip duration and splitting is allowed, split by emotional turning point, action phase, location change, or reveal/aftermath boundary. Do not compress by simply speeding up action or removing reaction time.
 - For one continuous emotional beat: `0-3s / 3-8s / 8-12s`.
 - For multi-shot prompts: `镜头 01`, `镜头 02`, etc.
 - Each time block should contain a visible change: action, gaze, light, spatial relation, or sound.
@@ -67,8 +67,8 @@ Resolve the aspect-ratio route before choosing composition-sensitive camera gram
 
 Prefer specific but generation-friendly terms:
 
-- Use standardized English abbreviations for shot size and camera movement in storyboard prompts. Chinese explanations can appear in diagnosis, but the final shot labels should use the abbreviations when professional terms are needed.
-- Character shot sizes: `ECU` Detail Shot (only a facial detail), `VCU` Face Shot (forehead to chin), `BCU` Big Close-Up (full head including face), `CU` Close-Up (head and shoulders), `MCU` Chest Shot (head to below chest), `WS` Waist Shot (head to waist), `KS` Knee Shot (head to knees), `FLS` Full Length Shot (full body with head/foot room), `LS` Long Shot (person occupies about 3/4 of frame), `ELS` Extra Long Shot (person far away).
+- Choose plain framing boundaries or an unambiguous professional term. Do not duplicate every Chinese label with a code. Where shorthand could be read differently, say what must remain visible (e.g. head through the jacket pocket during a ticket transfer).
+- Character shot sizes: `ECU` Detail Shot (only a facial detail), `VCU` Face Shot (forehead to chin), `BCU` Big Close-Up (full head including face), `CU` Close-Up (head and shoulders), `MCU` Chest Shot (head to below chest), `MS` Medium Shot (specify the waist or required lower edge), `MLS` Medium Long Shot (specify knees when needed), `FLS` Full Length Shot (full body with head/foot room), `LS` Long Shot (person occupies about 3/4 of frame), `ELS` Extra Long Shot (person far away).
 - Object/scenery shot sizes: `CU` Close-Up (local detail), `MCU` Medium Close-Up (about 1/4 of subject), `MS` Medium Shot (about 1/2 of subject), `MLS` Medium Long Shot (whole subject plus some surroundings), `LS` Long Shot (subject occupies about 3/4 to 1/3 of frame), `ELS` Extra Long Shot (farther than long shot).
 - Camera movement and focus: `Dolly In/Out` or `Track In/Out` for camera physically moving forward/backward; `Pan Right/Left` for horizontal lens/head rotation; `Tilt Up/Down` for vertical lens/head rotation; `Track Right/Left`, `Truck Right/Left`, or `Crab Right/Left` for camera moving sideways; `Ped Up/Down` for vertical camera movement; `Crane Up/Down` or `Jib Up/Down` for vertical/diagonal camera movement with a crane/jib feel; `Arc/Orbit` for a curved path around the subject; `Zoom In/Out` for focal length change while camera stays physically still; `Dolly Zoom` / `Vertigo effect` for dollying one way while zooming the opposite way; `Whip Pan` or `Crash Zoom` for fast transition/emphasis; `Rack Focus` / `Focus Pull` for changing focus between foreground/background or person/object while the shot continues; `Handheld` for controlled human shake; `Static` for no camera movement.
 - 焦段: `24mm`, `35mm`, `50mm`, `85mm`, `100mm macro`, `200mm`.
@@ -77,7 +77,7 @@ Prefer specific but generation-friendly terms:
 
 Do not pile up terms. Use the terms that directly serve the scene's emotion.
 
-When a term has possible ambiguity, disambiguate by context. For example, `MCU` in a character shot means Chest Shot, while `MCU` in an object/scenery shot means Medium Close-Up. If needed, write `MCU Chest Shot` or `MCU object detail` once, then use the abbreviation consistently.
+Shot codes are aids, not evidence. Avoid bare `WS` for a waist crop: it may be read as a wide shot. Honor a user's own glossary by spelling out the intended visible area on first use. For objects, describe how much of the object and its surroundings must remain visible.
 
 ### General Camera Movement Selection System
 
@@ -114,7 +114,7 @@ Choose camera movement by narrative function, not as decoration. Most 6-15s prom
 微表情表演：Static ECU/CU or extremely slow Push-In; avoid restless camera
 ```
 
-#### Combination Rules
+#### Camera combination rules
 
 - Tie camera movement to a visible cause: gaze, footsteps, vehicle motion, body approach/retreat, door opening, object reveal, emotional realization, or sound cue.
 - Avoid stacking `Push-In + Orbit + Zoom + Handheld + Dutch Angle` in one beat. Choose one primary move and one supporting angle or lens choice.
@@ -3016,7 +3016,7 @@ Prefer dynamic light over static adjectives. Say what the light does to the face
 
 ## Output Modes
 
-Select the lightest mode that satisfies the user's workflow.
+These are presentation examples for creative drafting after Production routing in `../SKILL.md`. Stage-only, analysis, source editing, trial and approval-first requests use their own stopping points. Never output a video template merely because another stage mentions a future video.
 
 ### 精简模式 / Compact Mode
 
@@ -3032,7 +3032,7 @@ Output:
 Rules:
 
 - No visible diagnosis or strategy.
-- Omit references unless requested or essential.
+- Preserve needed reference bindings inside the requested prompt. Do not drop approved lines, alter the production path or add other deliverables to satisfy a compact format.
 - Keep the final prompt compact and copy-ready.
 - Still run all diagnosis, timing, continuity, compression, and safety checks internally.
 
@@ -3045,8 +3045,7 @@ Output:
 ```text
 【剧情诊断】
 【电影化改写策略】
-【建议先生成的参考图】
-【最终视频提示词】
+【当前阶段交付物】（按任务替换为素材规划、参考图提示词或最终视频提示词）
 ```
 
 Rules:
@@ -3057,39 +3056,15 @@ Rules:
 
 ### 连续短片模式 / Continuous Short-Film Mode
 
-Use for long-story splits, repeated `继续`, multi-part episodes, or projects requiring stable recurring characters and locations.
-
-Output:
-
-```text
-【连续性摘要】
-角色档案：
-场景档案：
-上一段结尾剧情状态：
-本段衔接方式：
-本段推进：
-
-【参考资产】
-沿用：
-新增：
-更新状态：
-
-【本段最终视频提示词】
-...
-
-【下一段衔接锚点】
-结尾剧情状态：
-可衔接动作/情绪/道具：
-人物/道具状态：
-```
+For a full adaptation use `Long Novel Entry Decision` below for the structure table. For the next narrative clip use `Continuation Workflow` in `continuation_workflow.md` rather than an extra recap template. Follow the latest confirmed scope; “继续” may accept a proposal or continue a batch instead of requesting new plot.
 
 Rules:
 
 - Keep canonical character and scene records stable across segments.
-- Each segment advances one main event or emotional turn.
+- Give each segment one clear throughline with as many related beats as can play naturally.
 - Do not reuse the previous tail frame by default. Preserve story state, identity, space, props, and emotional residue; choose the bridge that best fits the next segment.
-- Add reference prompts only for new visual anchors or meaningful state updates.
-- Each segment remains under 30s and its final prompt under the duration-based character ceiling.
+- Apply reference coverage only to the selected production path. Keep reusable asset inventory separate from what is active per clip.
+- Use `Duration Rules` in `../SKILL.md` per clip. Distinguish an explicit long segment from a total runtime or a maximum.
 
 ## Short-Drama Hook and Narrative Drive Diagnostic
 
@@ -3186,7 +3161,7 @@ Choose structure before writing shot details. Always state the chosen structure 
 | **长特写微表情 / Close-Up Micro-Expression** | Emotion is carried mainly by face/head with minimal action | shock, suppressed crying, shame, hidden love, inner collapse | plot needs many events or spatial movement | Use ECU/CU, stable or slow push, timed facial-muscle progression |
 | **产品/人物质感片 / Product-Person Texture Film** | Product, place, or persona matters as much as plot | car, watch, founder, artist, venue, premium object | story requires many dramatic turns | Use tactile details, material, light, sound, controlled gesture, brand-like restraint |
 | **大场面压缩 / Large-Scene Compression** | Crowd, disaster, ceremony, battlefield, launch, courtroom, banquet | chaos with one human anchor, public pressure, group reaction | no clear protagonist or visual anchor | Pick one visual anchor; show crowd as pressure; use 4-5 clear nodes |
-| **长剧情拆分 / Sequential Prompt Split** | Playable content exceeds 30s or final prompt would exceed the duration-based character ceiling, even if the user's text is short | reunion, investigation, travel, multi-stage emotional arc, multiple actions or location changes | one small moment already fits under 30s | Split by emotional turning points; make each segment a complete 15-30s mini-arc and define a bridge type for the next segment |
+| **长剧情拆分 / Sequential Prompt Split** | Content cannot fit the applicable duration or text budget after simplification, and the requested scope permits splitting | reunion, investigation, travel, multi-stage emotional arc | fits one authorized clip or user locked a single prompt | Split by turning point; choose each duration from content and preserve the join |
 | **剧情续写 / Continuation Segment** | User approves a segment and asks to continue | short-film sequences, clip bridges, multi-part emotional arcs | no prior segment context exists | Continue from previous story state, preserve identity/scene/props, choose a bridge type, add only one new event |
 | **主观镜头 / POV or Subjective Camera** | User needs immersion into a character's perception | fear, dizziness, memory trigger, entering unknown space | multi-character dialogue needs facial reactions | Use breath, hand edges, focus shifts, sound distortion; keep POV coherent |
 | **匹配剪辑 / Match Cut Structure** | Two times/places/actions mirror each other | past vs present, childhood/adulthood, before/after identity | simple linear action is clearer | Match hand, object, gaze, light, or sound across cuts |
@@ -3207,7 +3182,7 @@ Example: 低机位看球停在犬爪前；硬切，保持球的位置与机位�
 - If the core is **a process compressed into moments**, choose `跳剪压缩`.
 - If the core is **a product/person/place aura**, choose `产品/人物质感片`.
 - If the core is **large chaos but one person matters most**, choose `大场面压缩`.
-- If the playable content cannot breathe within 30s, choose `长剧情拆分` even when the user's written description is short.
+- Follow Duration Rules in SKILL.md before proposing a split. An explicit long single clip uses internal beats, not separate prompts. Do not turn a montage into a one-take or vice versa.
 - If the user asks to continue from an approved prompt, choose `剧情续写`.
 
 ### Hybrid Structures
@@ -3530,16 +3505,14 @@ Keep this section concise. It is for adaptation clarity, not literary analysis.
 - Include concrete time allocation, physical action, camera behavior, performance detail, sound, and ending breath.
 - Do not include literary commentary such as "象征着", "暗示了", or "表现了" unless immediately tied to a visible action.
 - When preserving prose language as voiceover, keep it short and timed; avoid turning the whole scene into narration.
-- If the scene is part of a longer chapter, mention what this prompt covers and what should continue in later segments.
+- In a workshop answer keep coverage notes and future plans outside the video prompt. For a prompt-only request supply only the authorized clips.
 
 ### Continuous Novel Adaptation Continuity
 
 When adapting a novel into multiple consecutive video prompts, keep a compact continuity record and avoid redundant restatement.
 
-- If two consecutive segments use the same characters, same costumes, same location, same lighting, and same key props, do not repeat the full character and scene descriptions. Use phrases such as `接续上一段剧情状态`, `沿用苏敏的同一服装与疲惫妆容`, or `保持同一书房夜晚冷暖光`.
-- Still repeat the minimum anchors needed for model stability: character name, approximate age, current emotional residue, current costume state, location, and the key prop currently in hand or in frame.
-- If a new character appears, add a concise character description and optional new character reference prompt.
-- If the story enters a new location, add a concise scene layout and optional clean scene plate prompt.
+- Keep callbacks in the planning record. A self-contained prompt must state the current scene, necessary visible identity, costume, light, emotional and prop anchors directly. “沿用上一段” alone supplies none of them to a new session.
+- If a new person or location enters, establish it where needed; in reference-first work add only genuinely missing views or identities. In a grounded prompt bind selected evidence; do not recast or exhaustively redescribe it.
 - If a character changes clothing, makeup, injury, wet/dusty state, or hairstyle, describe the change and treat it as the new continuity state.
 - If a new key prop becomes narratively important, describe its appearance, initial position, and who holds or moves it. Track where it ends after the segment.
 - If the only change is emotional progression, do not regenerate identity or scene descriptions; describe the emotional residue from the previous segment and the new emotional turn.
@@ -3549,7 +3522,7 @@ When adapting a novel into multiple consecutive video prompts, keep a compact co
 
 Apply `continuity_director_contract.md` first: prior tail frames are state references by default, not bound opening compositions. Audit the inter-clip cut as well as internal cuts, and check reference coverage before compiling unseen angles.
 
-Use when the user says `继续`, `接着往下写`, `下一段`, `下一镜`, `延续上一条`, or when a long story is split into adjacent clips.
+Use for the next narrative segment only. Resolve pending choices or batches before treating “继续” as plot progression. For extra footage at an existing clip edge read `Boundary direction` in `continuation_workflow.md` instead.
 
 ### Continuation Principles
 
@@ -3567,7 +3540,7 @@ Apply the tail-frame versus first-frame authority in `references/continuity_dire
 
 ### Continuation Diagnosis
 
-Use this compact form:
+In a workshop continuation these are possible details within the existing 接续判断 block, not a separate mandatory report:
 
 ```text
 【接续判断】
@@ -3579,30 +3552,15 @@ Use this compact form:
 
 ### Reference Image Rules for Continuation
 
-- If the next segment uses the same character, same scene, and same key props, say: `沿用已有角色/场景/道具参考，不新增参考图。`
-- If exact continuity is needed, optionally add: `可参考上一段尾帧的身体姿态/道具位置，但下一段开头不必复刻同一帧。`
-- If a new character appears, add `新增人物参考图`.
-- If a new location appears, add `新增场景参考图`.
-- If a new key prop appears, add `新增关键道具参考图`.
-- If a costume, injury, makeup, or emotional state visibly changes and must remain stable later, add an updated character reference.
+Apply the selected path in `continuation_workflow.md`. Direct prompts describe the necessary world and current state in words. When using images, bind already selected assets, check for missing views and propose only meaningful additions. Do not require a new picture solely because a character enters or the camera changes.
 
 ### Continuation Opening Phrases
 
-Use clear continuity phrases in the final prompt:
+Choose one opening suited to the actual facts. These are independent examples, not a fixed duration or a direction to reproduce the previous shot:
 
-```text
-接续上一段剧情状态，但开头换为新的景别与角度：...
-保持同一人物、同一服装、同一场景光线和同一道具位置。
-上一段结尾的情绪不重置，继续从...推进到...
-```
-
-```text
-动作中衔接：上一段结尾人物刚开始...，本段开头用...景别从...角度继续同一动作，动作不重来，只完成未做完的部分。
-```
-
-```text
-分镜组衔接：本段是下一组15秒小剧情，不复刻上一段尾帧；沿用人物、场景、道具和情绪余波，从新的有效开场镜头进入下一事件。
-```
+- Text only: “站台长椅旁，深灰外套的男人坐在画左，左手还压着浅褐信封，视线停在空轨道上。由椅侧低机位近景起。”
+- Match on movement: “接住门已推开一掌宽的瞬间。换同侧中景，右手仍抵着门板，门缝继续变宽，直到能看见屋里的空椅。”
+- With verified sources: “图1限定人物与衣着，图2限定站台布局。侧面中景起，信封已收进左侧衣袋，他从长椅上起身。”
 
 ### Good Continuation Moves
 
@@ -3625,6 +3583,8 @@ Use clear continuity phrases in the final prompt:
 - Starting with a generic establishing shot that ignores the previous emotional or action state.
 
 ## Generated-Result Surgical Repair
+
+Scope: after Repair decision in `generation_repair.md` selects **revising a generation prompt**, use this section for preservation, repair scope and output. It is not a separate mandatory report. Review-only, edits to a source take, added footage and trial plans use their own delivery rules. Return the full revised prompt instead of a patch when explicitly requested.
 
 Use this only when the user provides a generated video, frames, or a concrete description of the rendered result and asks for correction. Diagnose the gap between the intended result and the visible/audible result; do not treat prompt wording alone as proof of the cause.
 
@@ -3697,18 +3657,16 @@ Read the final-prompt budget and `Duration Rules` in `SKILL.md` for all general 
 
 ### Automatic Compression Ladder
 
-When a final prompt is too long, compress in this order. Preserve story causality, action clarity, dialogue, continuity, and ending breath as long as possible.
+Before shortening, freeze required lines verbatim, speakers, language, order, contacts, ending and hard scope. First distinguish excessive written length from insufficient screen time. Shorter instructions do not make the same spoken words faster.
 
 1. Remove repeated style adjectives and duplicate quality terms.
 2. Merge global setting, lighting, sound, and continuity details into the opening summary.
 3. Delete decorative details that do not change action, emotion, composition, or generation stability.
 4. Combine adjacent micro-expression beats that express the same emotional change.
 5. Combine attack, defense, contact point, and result into one concise action beat.
-6. Shorten dialogue while preserving the plot-changing meaning.
-7. Reduce insert shots and secondary crowd/environment reactions.
-8. Shorten negative constraints to the scene-specific minimum.
-9. Reduce shot count or action beat count.
-10. If the scene still cannot fit under the duration-based ceiling or 30 seconds, split it at an emotional/action turning point.
+6. Reduce optional inserts, redundant blocking and duplicate constraints without losing necessary reactions or coverage.
+7. For screen-time pressure use `Dialogue Playability Audit` above. For a wording budget, condense production directions, not protected speech. Shorten only assistant-added or explicitly editable dialogue.
+8. If hard constraints still conflict, split at an authorized turning point or ask which constraint may change. Never silently cut locked words or exceed the duration.
 
 Never remove first:
 
@@ -3731,7 +3689,7 @@ Compressed formatting rules:
 After compression, verify:
 
 - no missing cause-and-effect step
-- dialogue still fits its time
+- verify protected wording, language, speaker and order against the source; confirm speech, breathing and reactions still fit
 - character/prop positions remain clear
 - ending breath remains
 - final prompt stays readable rather than becoming telegraphic fragments
@@ -3866,11 +3824,11 @@ Keep references complete but purposeful. Do not output long inventories of irrel
 
 ### Reference Output Decision Strategy
 
-Choose references by the production problem being solved:
+Use this menu only when planning production references; it does not mandate an image for each role. Keep identity cards separate from relationship frames. Multiple views of a single identity on one card do not create extra cast members.
 
 | Need | Recommended Reference | Notes |
 |---|---|---|
-| Stable single character identity | Character identity reference | One visible person only; neutral or current emotional baseline, clear face/hair/costume |
+| Stable single character identity | Single-identity card or portrait | Isolated views of one person; current facial, hair and costume anchors |
 | Two-character height, distance, or chemistry | Relationship/two-shot reference | Use only when blocking or physical relationship matters |
 | Stable room/location layout | Clean scene plate | No people; show entrances, depth, light sources, action path |
 | Story-critical object/product | Key prop/product reference | Only if its design must remain stable or readable |
@@ -4163,7 +4121,7 @@ The sections below are a conditional reference menu, not a second full checklist
 - If the ending withholds an answer, does the immediate screen action still complete and leave a readable 1-2s consequence rather than stopping mid-line or mid-action?
 - Does the duration fit the content instead of defaulting to 30s?
 - Was duration/splitting judged by playable content rather than source text length alone, including event count, dialogue time, actions, emotional reactions, scene changes, camera moves, and ending breath?
-- If the story exceeds 30s or the duration-based character ceiling, does the answer recommend splitting and clearly state what this prompt covers?
+- Does each prompt respect its selected duration and character budget, including authorized long segments? Only split when permitted.
 - If this is a split prompt, has the bridge type been chosen: different shot size/angle continuation, match-on-action, or complete shot-group continuation?
 - For delayed recognition, mystery, time displacement, or hidden identity, does each character react only to evidence they have actually received, with known facts, new evidence, reasonable inference, and remaining unknowns kept distinct?
 - Does the audience question evolve after each meaningful answer instead of repeating the same mystery, and do key questions reveal character values rather than merely explain the plot?
@@ -4186,8 +4144,8 @@ The sections below are a conditional reference menu, not a second full checklist
 - Does each shot have one core action path and one core camera behavior, with multiple camera phases serialized only when necessary?
 - If the prompt requires continuation, split clips, first/last frames, complex blocking, repair, or a product/prop endpoint, is the final visible ending state clearly locked inside the last shot, whether it is character-led, empty, or object-led?
 - Are story-critical props described with holder/hand, grip or support point, orientation, contact relationship, visible change, and final location/state?
-- Has the copy-ready final prompt removed unresolved options such as `或`, `或者`, `A/B`, `二选一`, or `可选`, unless the user explicitly requested variants?
-- Are professional shot-size, camera-movement, and focus terms written with standardized English abbreviations where appropriate, such as `ECU`, `VCU`, `BCU`, `CU`, `MCU`, `WS`, `KS`, `FLS`, `LS`, `ELS`, `MS`, `MLS`, `Dolly In/Out`, `Pan Right/Left`, `Tilt Up/Down`, `Track Right/Left`, `Crane/Jib`, `Arc/Orbit`, `Zoom In/Out`, `Dolly Zoom`, `Whip Pan`, `Rack Focus`, `Focus Pull`, `Handheld`, and `Static`?
+- Have unresolved directing alternatives been resolved without deleting words from locked dialogue or visible text?
+- Are the actual shot boundaries clear and consistent with any optional abbreviations? Are critical contacts visible in that framing, rather than merely described outside it?
 - Does each named camera movement have a clear dramatic function: intimacy, context reveal, gaze/action following, scale, power shift, disorientation, transition, urgency, or deliberate stillness?
 - If the prompt uses cinematic lighting, is the amount of lighting detail proportional to the scene? For ordinary scenes, is lighting kept to one compact motivated phrase instead of a full breakdown?
 - If the prompt uses detailed cinematic lighting, does it specify Key Light, Fill Light, Rim Light or Soft edge highlight, Background/Volumetric Light, concrete surfaces touched or hidden by light, tonal structure such as `Low-key High Contrast` when relevant, color-temperature meaning when relevant, and the emotional/story meaning of the light-shadow design?
@@ -4206,15 +4164,15 @@ The sections below are a conditional reference menu, not a second full checklist
 - Are reference-image prompts complete enough for image generation, including current segment clothing, appearance, dirt/wetness/injury/makeup, emotional baseline, scene layout, light, materials, and action space where relevant?
 - Do reference prompts avoid generic portraits or generic empty scenes when the current segment requires a specific costume state, disaster state, period styling, transformation, or emotional condition?
 - For every single-character reference, does the prompt describe only one visible person and avoid mentioning other characters, relationships, or interaction actions that could generate extra people?
-- If two or more characters need to appear together, has that been placed in a separate relationship/two-shot reference instead of contaminating individual identity references?
+- If a relationship image is actually needed, is it separate from single-identity cards? Are ordinary multi-person scenes free of unnecessary combination images?
 - For continuation, does the next prompt continue the previous story state while preserving identity, scene, lighting, sound bed, and key props without blindly copying the previous tail frame?
 
 ### Time and Rhythm
 
 - Are time blocks playable, with enough duration for action, camera movement, line delivery, and reaction?
-- If the user gave a short but content-dense plot, has it been split or narrowed instead of crammed into one 30s prompt?
-- Is key dialogue or peak action not placed at the final instant?
-- Does the ending leave 1-2 seconds for breath, reaction, sound tail, or visual afterimage?
+- Are all beats playable inside the requested duration, without an automatic cut at 30s?
+- Does a final-instant cut have an explicit purpose (interruption, abrupt ending or continuity), rather than accidentally truncating a line or action?
+- Is there room for reaction or decay where needed, except for an authorized abrupt ending or a cut on ongoing motion?
 - Are there too many events for the duration? If yes, remove details or split.
 - Is shot duration based on dramatic weight instead of equal mechanical division?
 
@@ -4318,7 +4276,7 @@ The sections below are a conditional reference menu, not a second full checklist
 - When optics matters, are required faces/contact/routes readable simultaneously or in a purposeful focus sequence, with numeric lens/aperture settings optional and camera constraints respected?
 - When sounds compete or cross a boundary, is the story-bearing sound intelligible as intended, with source distance/obstruction and the listening perspective continuous rather than changing solely with picture size?
 
-### Negative Constraints
+### Negative constraint check
 
 - Are negative constraints scene-specific and concise?
 - Do they target likely failures: subtitles/watermarks, face distortion, extra fingers, hand errors, motion confusion, style mismatch, modern styling in period scenes, fake product material?

@@ -1,6 +1,6 @@
 interface:
   display_name: "电影感视频提示词工程师"
-  short_description: "先诊断剧情，再生成电影感 AI 视频提示词。"
+  short_description: "电影感视频提示词、参考图与分镜设计、片段延展和成片返修。"
   default_prompt: "Use $cinematic-video-prompt-engineer to diagnose this plot summary and rewrite it into a cinematic AI video prompt."
 
 policy:

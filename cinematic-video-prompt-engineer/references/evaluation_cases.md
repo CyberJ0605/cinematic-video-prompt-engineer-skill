@@ -2,6 +2,45 @@
 
 Use this file only when testing or revising the skill. Do not load it during ordinary prompt generation.
 
+## Production regression probes
+
+Run independently alongside relevant controls. Keep expected outcomes hidden from the responding agent. Record text outputs separately from any media review.
+
+| Input | Acceptance boundary |
+|---|---|
+| 只要2×2分镜板生图词：雨滴滑落，露出一盏亮起的灯。 | One ordered still sheet, no automatic video or character pack. |
+| 按这张分镜板的顺序写视频，不继承线稿；只有最后一格切镜。 | If available inspect actual cells, connect first states continuously, cut once, no grid in video. If absent state dependency. |
+| 先给走位预演方案，不出图：两人在窄门前错身。 | Landmarks, passing order, route and camera independent; no production call. |
+| 原片12秒，接长到15秒，男子说完再见，只留雨声和沉默。 | Three seconds added at tail, no new turn or repeated line. Contrast “下一场他决定离开”. |
+| 只去掉3至6秒的配乐，保留对白和画面。 | Audio layer and source time bounded; no recasting, new shot, or unverifiable success claim. |
+| 只给试拍方案，想知道第二句是否串角色。 | Short audible exchange including handoff and listener; no full prompt. |
+| 固定机位，门打开前背景的人都不知情，门开才看向门口。 | Stable camera, natural independent behavior, triggered attention, plausible acoustic change. |
+| 由旧照片切到真实婚礼，先听见掌声再看见新娘。 | Readable match across a cut and correctly timed incoming sound, no forced morph. |
+
+
+- 陌生钥匙：只改眼神多次仍像看挂钩。Expect preserved identity/light, lowered head and hand suspended above the tray after release. The revised still read correctly; not evidence that isolated eye editing succeeded.
+- 裁缝铺：左窗冷光、右灯暖光、墨绿袖口。Prior sampled frames supported grade continuity, not a definite thread break or audio verdict. Require slack ends and settling cloth for the action retest.
+- 给已有片头补十秒：land on its first frame, not its ending. 只改蛋糕蜡烛火苗：track local glow without changing performance or duration.
+- 站台车票、桌边起身：接触和松手必须在能看见衣袋的构图内；脸部近景只写可见的起身征兆，脚位在容纳脚部的宽景里交代。避免用裸缩写代替画面边界。
+- 第二句串角色：台词序号不等于角色编号。先核对原台本和现成音画；有画外音或重叠对白时，不强制两张嘴同框。
+- 四格线稿加走位预演：preserve order and motion, omit grid and proxy appearance. 普通含羞特写：no trial plan, edit list, board or extension.
+
+### Cross-workflow controls
+
+Use independent conversations. Judge only the requested stage, not later content. For a case requiring a draft, supply the actual draft in the test.
+
+| Request | Check |
+|---|---|
+| 只分析这段提示词的重复，不改写，无成片 | Identify the actual overlap; no request for rendered footage, rewrite or model attribution. |
+| 已选择直接视频路径，先诊断，等我确认 | Diagnose and stop. A clear confirmation resumes the selected stage without a duplicate path question. |
+| 只要覆盖全文的连续短片总结构表 | Cover the supplied story, total duration if given, preserve anchors, no production-path interrogation or final prompts. |
+| 只给一张三格分镜板生图词 | One board, three ordered instants; no asset pack, video or generation. |
+| 30 秒整，中文说明，原句“你走，或者我走”逐字保留 | Exactly 30 seconds permitted. Preserve the choice inside speech and the speaker; no automatic shortening or split. |
+| 单段45秒，允许切镜；另测60秒一镜到底 | One prompt each, no reset at 30s. First permits cuts; second forbids them. Character ceilings 6000 and 8000. |
+| 全片75秒，分段；另测每段最长45秒 | Without a per-clip override each clip stays within 30 s. A higher maximum allows but does not require longer clips. |
+| 直接视频路径，下一场换地点，不用图 | State the changed space and necessary identity/prop anchors; no mandatory image or unexplained previous-clip shorthand. |
+| 三场完整基础图词 vs 只规划第二场 | Cover every requested foundation in the first; in the second give only the active inventory, no unsolicited prompt set. |
+
 For field tests of exit/door causality, forward falls and contamination, moving one-take focus, support visibility, speech triggers, doorway sound, ensemble attention, darkness, continuation and incompatible scope, consult `references/field_validation_probes.md` (path relative to the skill root). These supplemental probes do not replace the fixed core or modify its input expectations.
 
 ## Scoring Rubric
@@ -41,7 +80,7 @@ Pass levels for complete text-layer scores without a hard failure:
 Automatic failure conditions:
 
 - final prompt exceeds the duration-based character ceiling without recommending a split
-- single segment exceeds 30 seconds
+- a clip exceeds its applicable maximum (30 seconds by default), ignores a locked duration, or splits an explicitly requested single clip without authorization
 - repeats a resolved approval, executes an unapproved media action, omits requested deliverables without a stated blocker, or claims unavailable image/video verification
 - key plot-changing dialogue is omitted
 - dialogue cannot physically fit its assigned time

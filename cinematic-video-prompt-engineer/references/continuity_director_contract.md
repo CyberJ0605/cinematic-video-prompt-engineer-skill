@@ -2,6 +2,8 @@
 
 Read this reference for continuation, multi-shot reference-driven prompts, and repairs involving cuts, geometry or coverage. It takes precedence over older examples that conflate a previous tail frame with a required opening composition.
 
+Scope: the new-angle default and narrative headings below apply to story continuation, not to a source lead-in, same-take extension, silent hold, bounded edit or review. For those use Production routing in SKILL.md and the relevant source edge. Apply geometry, evidence and duration checks to what changes. An ongoing join needs motion continuity, not an extra 1–2 s pause. Only narrative answers use the narrative heading check; technical repairs use the repair output rules.
+
 ## 1. Tail-frame state is not an opening-frame command
 
 Default: a previous tail frame controls story state (identity, costume, physical layout, contact, handedness, prop state, action phase and emotional residue), not the next clip's exact composition. Start a continuation with a motivated new angle and clearly differentiated shot size. Never default to “原样接续尾帧”, “准确首帧” or one second of duplicated composition before the new angle. A same-shot extension is an explicit user choice, not a synonym for “继续”. Preserve real object locations while allowing their screen coordinates to change with camera perspective.
@@ -22,7 +24,7 @@ Keep plot diagnosis and directorial rationale outside the copy-ready prompt. Ins
 
 ## 3. Shot-first reference coverage
 
-Design the shots before deciding the reference set. Map each important shot to available, inspected visual evidence:
+For a direct text-only prompt ensure the needed geometry is described, not that images exist. For reference-grounded production, design the shots before deciding the reference set. Map each important shot to available, inspected visual evidence:
 
 | Reference role | Authority |
 |---|---|
@@ -32,13 +34,13 @@ Design the shots before deciding the reference set. Map each important shot to a
 | Relationship/action keyframe | Critical contact, relative scale and body positions |
 | Key prop/animal | Design, scale, tack or other story-critical state |
 
-One tail frame does not prove an unseen reverse wall or hidden passage. Check each new angle, close-up and full-body action for coverage. Reuse approved references; do not generate every category automatically. If a missing view creates material geometry/identity risk, first deliver a reference-image prompt specifying its source images and roles, camera location/height/direction/shot size, fixed layout and current-state changes. Preserve world geometry, do not redesign a set to fit a shot. Say which planned shots depend on it. Inspect and reconcile the actual new image before final image-grounded compilation. Prompt-only requests do not authorize media generation; authorized generation proceeds without an extra approval unless the user reserved it. If the user explicitly asks for a full text package before assets exist, label dependent video text provisional.
+One tail frame does not prove an unseen reverse wall or hidden passage. Check each new angle, close-up and full-body action for coverage. Reuse approved references; do not generate every category automatically. If a missing view creates material geometry/identity risk, first deliver a reference-image prompt specifying its source images and roles, camera location/height/direction/shot size, fixed layout and current-state changes. Preserve world geometry, do not redesign a set to fit a shot. Say which planned shots depend on it. Inspect and reconcile the actual new image before final image-grounded compilation. Prompt-only requests do not authorize media generation; generation does not confirm a foundation for dependent combinations. Use `Foundation and combination-image dependencies` in `reference_first_video_workflow.md`. If the user explicitly asks for a full text package before assets exist, label dependent video text provisional.
 
-Assign image numbers by actual upload order and put narrow roles inside the final prompt. Conflicting earlier states do not override the latest confirmed state. A character sheet controls identity, not its pose or background. New-angle images must agree with existing doors, partitions, routes and lighting; unknown geometry is not verified evidence.
+Preserve user-assigned identifiers and roles. If the platform requires upload indices, map them explicitly; use upload order for otherwise unlabeled files. Do not silently swap an identity and a first frame. Conflicting earlier states do not override the latest confirmed state. A character sheet controls identity, not its pose or background. New-angle images must agree with existing doors, partitions, routes and lighting; unknown geometry is not verified evidence.
 
 ## 4. Delivery sections remain visible
 
-Unless the user explicitly requests prompt-only output, include concise 【剧情诊断】 and 【电影化改写策略】 in creation and continuation answers. Continuation uses a local diagnosis, not a repeat of the entire plot. Then include 【接续与参考图检查】 when applicable, missing reference prompts when needed, and the final prompt only at the authorized/asset-ready stage. A small repair may use one sentence per diagnosis/strategy section. Do not infer prompt-only mode from repeated iterations. In explicit prompt-only mode, run these checks internally without printing the sections.
+Apply the current stage and presentation rules in Production routing first. Narrative workshop drafts show concise 【剧情诊断】 and 【电影化改写策略】, local to the current clip. Use the template in continuation_workflow.md for the rest, not a second continuity report. For plans, text patches, review, repair or prompt-only output keep the relevant checks internal and return exactly the requested deliverable.
 
 ## 5. Camera geometry before numeric decoration
 
@@ -79,4 +81,4 @@ For narrative films, audit camera variety across the scene and across clip bound
 
 ## Final delivery gate
 
-Before delivering, check: local diagnosis and strategy present unless explicitly omitted; tail-frame role separated from first-frame binding; first cut and internal cuts audited; critical shots covered by inspected references or clearly marked pending; current visible instructions without future plot leakage; readable camera geometry and purposeful lens/depth choices; moves physically grounded; actions fit real time; final 1–2 seconds are usable editorial space. Resolve conflicts by simplifying camera/decorative detail before sacrificing physical causality, performance or continuity. Passing this gate is text validation, not proof of generated-media continuity.
+Before delivering, check: delivery matches the requested stage and format; tail-frame role separated from first-frame binding; first cut and internal cuts audited; for reference-grounded work, critical shots covered by inspected references or clearly marked pending; current visible instructions without future plot leakage; readable camera geometry and purposeful lens/depth choices; moves physically grounded; actions fit real time; allow ending space appropriate to the cut, including an intentional abrupt ending or moving join. Resolve conflicts by simplifying camera/decorative detail before sacrificing physical causality, performance or continuity. Passing this gate is text validation, not proof of generated-media continuity.

@@ -19,7 +19,7 @@ For the selected adaptation scope, inventory before minimizing. When planning as
 
 In the existing asset plan, give each necessary entity/state a concise coverage status: usable existing asset (cite its identifier), new image prompt required, or covered by a named shared reference (state which one). Ordinary background people/objects need not become separate assets. Check planned scenes/shots back against this inventory: no principal identity, critical location/contact view or plot-bearing prop may disappear merely to meet a small reference-count estimate. Complete coverage does not mean uploading the entire asset library to each clip.
 
-Deliver a prompt for every required new asset in the requested stage, or explicitly mark the remaining items and delivery scope when batching is unavoidable; never label an opening batch as a complete asset package. Do not defer a missing required asset silently to video generation. A plan or image prompt is not a generated/inspected image: asset readiness and final image-grounded compilation still follow the existing evidence and approval rules. Reuse this coverage record rather than adding a second default table.
+For planning alone stop at the requested inventory. When prompts are requested deliver one for every required new asset in that stage, or explicitly mark the remaining items and delivery scope when batching is unavoidable; never label an opening batch as a complete asset package. Do not defer a missing required asset silently to video generation. A plan or image prompt is not a generated/inspected image: asset readiness and final image-grounded compilation still follow the existing evidence and approval rules. Reuse this coverage record rather than adding a second default table.
 
 Resolve the target aspect ratio before creating composition-controlling production assets. Follow an explicit ratio, inherit an approved first frame/previous clip, and preserve a confirmed series ratio. If ratio is unspecified and would materially change costly relationship, scene, first/tail-frame, group, full-body action, or large-scale assets, combine one aspect-ratio question with any existing direction/production-path checkpoint. For vertical production, read `vertical_9x16_adaptation.md`.
 
@@ -72,7 +72,7 @@ Create dedicated prop references when design must survive multiple clips or when
 
 ### Foundation and combination-image dependencies
 
-Initially deliver the complete needed foundation set: individual character/current-costume prompts, unpeopled scene plates and story-critical prop prompts. Do not append relationship, first/tail-frame or action-keyframe prompts merely because reference-first was selected. The asset plan may list them as `基础资产确认后按需补充`; this is staged completeness, not a missing foundation asset. A one-off supporting role may remain a video-text role rather than forcing a separate identity image.
+For a requested foundation prompt package, deliver the complete needed foundation set: individual character/current-costume prompts, unpeopled scene plates and story-critical prop prompts. Do not append relationship, first/tail-frame or action-keyframe prompts merely because reference-first was selected. The asset plan may list them as `基础资产确认后按需补充`; this is staged completeness, not a missing foundation asset. A one-off supporting role may remain a video-text role rather than forcing a separate identity image.
 
 Before drafting a required combination image, obtain readable actual foundations confirmed/selected by the user, or selected under explicit delegated authority. Approval of a text description, image prompt or production path is not approval of an actual image. Reuse already confirmed assets without asking again. Then bind each needed identity, costume, space or prop to its actual source identifier; preserve those designs rather than independently redescribing/recasting the people. Only include constituents the combination really depends on. If existing foundations already support the planned video, omit the extra combination image and proceed at the authorized stage.
 
@@ -273,7 +273,7 @@ Choose the structure from the dramatic content before writing the timeline:
 - Use a multi-shot sequence when the story needs distinct evidence, object contact, a listener reaction, a power shift, or an aftermath that one view cannot read clearly. When the image is explicitly bound as the first frame, begin there; otherwise use it as state evidence and open on the planned new angle. Cut only to views supported by the same identity and inspected spatial references.
 - Build a motivated shot progression rather than equal time slices. A common relationship-drama progression is `relationship geography -> decisive hand/object action -> affected face/reaction -> release or aftermath`, but omit or reorder stages to fit the actual story.
 - Each new shot must change what the audience knows, feels, or can physically verify. Vary shot size, horizontal angle, focus, or camera distance enough to create a real edit; preserve the 180-degree axis, eyelines, screen direction, light, body/prop state, and match-on-action continuity.
-- If a required new view depends on unseen room geometry, an unverified reverse side, or a face/prop angle the active references cannot hold reliably, generate a compatible additional keyframe/scene view or split the clip instead of inventing uncontrolled space.
+- If a required new view depends on unseen room geometry or an unsupported face/prop angle, first look for an authorized shot within the known space. Otherwise specify the missing support and request or propose the appropriate view. A split cannot establish unknown geometry. Do not create new media from a prompt-only request.
 
 Reference stability and cinematic coverage are separate goals: references keep the world consistent; the shot design tells the story.
 
@@ -310,10 +310,9 @@ Do not refer to nonexistent images. If the user wants both versions, compile thi
 
 ## Continuation and Multiple Scenes
 
-- Reuse approved assets across clips. Create or update a reference only when identity, costume/injury/weather state, location, or a story-critical prop visibly changes.
-- For several locations, do not front-load every scene prompt. Prepare the current clip's active assets first; maintain the rest as a concise asset plan.
-- For several principal characters, keep identity references separate when stable faces matter, but activate only the references supported by the current generation tool and shot.
-- If the next clip changes a visible fact, preserve the previous final state and generate an updated-state reference only when that state will recur or is difficult to hold through text alone.
+- Distinguish **library scope** from **active inputs**. For a complete multi-location foundation package, cover every required location now (or identify a necessary batch boundary). For only this clip, deliver only its requirements. Do not mistake a complete library for instructions to activate it all in every clip.
+- Activate only necessary verified references per shot, respecting user bindings and tool limits. Keep recurring identities distinct. A new angle may require coverage even with no wardrobe or setting change. Reuse suitable views first; add only missing dependencies.
+- Preserve the previous ending state. For changes that recur or are difficult to hold through text, propose an updated reference at the authorized stage. An instruction to write prompts does not authorize generation.
 
 ## Final Conflict Check
 
