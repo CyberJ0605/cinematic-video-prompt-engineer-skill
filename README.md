@@ -139,7 +139,7 @@
 赛博杰尼
 
 - 抖音：[https://v.douyin.com/xWmvnWdJUS8/](https://v.douyin.com/xWmvnWdJUS8/)
-- X：[https://x.com/Merak1990](https://x.com/Merak1990)
+- X：[https://x.com/CyberJ0605](https://x.com/CyberJ0605)
 - 公众号：Newshare
 
 <img src="assets/images/newshare-qrcode.png" alt="Newshare 公众号二维码" width="180">
