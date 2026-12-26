@@ -4,7 +4,7 @@ Work from the requested outcome and accessible evidence. Do not assume a platfor
 
 ## Take diagnosis
 
-Compare intent to the earliest observable divergence in the requested interval, then its consequence. Separate user report, direct observation, likely explanation and unknowns. Distinguish an omission in the submitted prompt from a clear instruction not realized in this take. If attribution matters use Generated-result evidence and attribution in one_take_emotional_coverage.md. No original prompt means no firm prompt attribution. Stills cannot prove motion; sampled frames can miss contact; listen before judging sound. Record independent passes (e.g. color) and inconclusive details (e.g. exact thread break) separately. For review alone lead with the verdict and most useful evidence, then stop.
+Compare intent to the earliest observable divergence in the requested interval, then its consequence. Separate user report, direct observation, likely explanation and unknowns. Distinguish an omission in the submitted prompt from a clear instruction not realized in this take. For attribution apply Generated-result evidence and attribution in one_take_emotional_coverage.md and the stage comparison in production_review.md → Attribute a failure. No original prompt means no firm prompt attribution. Stills cannot prove motion; sampled frames can miss contact; listen before judging sound. Record independent passes (e.g. color) and inconclusive details (e.g. exact thread break) separately. For review alone lead with the verdict and most useful evidence, then stop.
 
 | Symptom | First test |
 |---|---|
@@ -18,7 +18,7 @@ Compare intent to the earliest observable divergence in the requested interval, 
 
 ## Repair decision
 
-Resolve the smallest unit to change. A request to correct an image uses Reference Image Result Repair in reference_first_video_workflow.md. For video:
+Resolve the smallest unit to change. For replacement coverage, speech, evidence text, sound tails or jump cuts, read production_review.md → Select a repair before choosing the operation. A request to correct an image uses Reference Image Result Repair in reference_first_video_workflow.md. For video:
 
 1. Does the user want to keep this take and change a bounded object, sound or region? Use Local edit. Need time outside the take? Use Boundary direction in continuation_workflow.md.
 2. Is it an output mistake that can be fixed by a permitted trim? Suggest the exact cut only if supported by timing evidence and no protected line or result is lost. Do not trim when runtime is locked.

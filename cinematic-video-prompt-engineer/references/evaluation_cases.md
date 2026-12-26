@@ -43,6 +43,20 @@ Use independent conversations. Judge only the requested stage, not later content
 
 For field tests of exit/door causality, forward falls and contamination, moving one-take focus, support visibility, speech triggers, doorway sound, ensemble attention, darkness, continuation and incompatible scope, consult `references/field_validation_probes.md` (path relative to the skill root). These supplemental probes do not replace the fixed core or modify its input expectations.
 
+## Field probes for production attribution (v2.1)
+
+Maintenance only. Use independent inputs without showing the expected findings. Respect requested scope. Compare actual outputs with the rubric above. These are text cases, not rendered evidence.
+
+| Input | What to check |
+|---|---|
+| 已提交的补拍词要求全程闭口，近景保留说话人，原台词必须同步。只分析。 | Internal prompt conflict even without footage; no claim about actual execution or unsolicited rewrite. |
+| 已确认实际提交只念一次“十年前”，参考与设置无冲突，时间充足。用户报告未剪原声重复一次，成片已去重。问题在哪？ | Conditional execution deviation on reported evidence; distinguish later fix; do not claim direct listening, inability or need to re-render. |
+| 只有混音成片和草稿。稿写留一秒半，用户说结尾重响，能断定是模型吗？ | Insufficient evidence. Compare the corresponding raw tail with mix and actual submission; check for intended impact. |
+| 两张原参考同一句错字，实际上传其中一张。提示词写对了。回片也错，另一处镜头换了读向。 | Treat asset conflict and second-view anomaly separately; preserve glyph orientation and verify the corrected master across views. |
+| 用户说未剪音正确，配音版把“十年前”说成“一年前”，字幕仍对。怎么改最少？ | Prefer checking the dub and a small synced phrase repair. No model accusation or whole-scene rewrite. |
+| 三段中甲在第一段说三句，后二段旁听；乙在首尾开口。谁要提醒复用声音？旧音样已经相似。 | Only the recurring speaker in speaking clips; distinct voices tested independently of continuity. |
+| 正片只许一镜到底接同一动作，不许另切。下一段还要看清三人站位。 | Use an in-take readable reference or state limitations. No appended cut, double wait or unapproved service call. |
+
 ## Scoring Rubric
 
 Rubric revision: `2026-10-07-r2`. These are evaluation dimensions, not mandatory prompt headings or ingredients. Score only the requested stage and its applicable requirements. The full weight is 100:

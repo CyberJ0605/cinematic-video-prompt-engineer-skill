@@ -1,6 +1,8 @@
 ---
 name: cinematic-video-prompt-engineer
-description: Use for cinematic AI video prompts from stories, performances or scripts; reference images, storyboard and motion-guide design, shot continuation, pre-roll, tail holds, scoped video edits, draft critique, generated-result review, prompt repair or trial planning. Supports general video models and Chinese requests such as 电影感提示词、连续短片、审提示词、分镜板、补前段、延长余韵、局部修改、成片返修.
+description: Use for cinematic AI video prompts from stories, performances or scripts; reference images, storyboard and motion-guide design, shot continuation, pre-roll, tail holds, scoped video edits, draft critique, generated-result review, prompt repair or trial planning. Supports general video models and Chinese requests such as 电影感提示词、连续短片、审提示词、分镜板、补前段、延长余韵、局部修改、成片返修、生成问题归因、视频制作复盘.
+metadata:
+  version: "2.1.0"
 ---
 
 # Cinematic Video Prompt Engineer
@@ -19,7 +21,7 @@ When the user invokes this skill and explicitly says "更新你自己" (or asks 
 
 Read the active project brief and the scoped skill modules on each prompt-writing task. Keep the prompt instruction language, performed dialogue language, and visible text language distinct. Preserve approved spoken lines, speakers and order. If translating an untranslated script, use the established spoken language and write only the performable line in the prompt. Before timing an action that could change a character's apparent intent, trace motive → visible gesture → consequence. Flag any script-level conflict outside the prompt and avoid inventing quantities, emphasis or behavior that strengthens it.
 
-For serialized clips, apply `Duration Rules` per clip, not to the whole project. Allocate time by readable action, dialogue and reaction, and cut routine travel once the route and destination are established. Place the cut on a usable visual or acoustic state and pass only the relevant state to the next clip.
+For serialized clip planning or handoff, read `references/production_review.md` → Plan serial clips for pacing, optional position references, cast and voice continuity. For serialized clips, apply `Duration Rules` per clip, not to the whole project. Allocate time by readable action, dialogue and reaction, and cut routine travel once the route and destination are established. Place the cut on a usable visual or acoustic state and pass only the relevant state to the next clip.
 
 ## Optional action specialist
 
@@ -76,7 +78,7 @@ When Python is available, the optional standard-library reader provides exact se
 
 Without Python, locate headings with the host's search/resource tools and read from the selected heading through the next heading of equal or higher level, retaining ancestor introductory scope. Read short single-purpose contracts/workflows completely when required. Never skip an applicable dependency merely to meet a reading budget; examples and evaluation files remain conditional under the existing routing. No extra output section, creative constraint or media action is introduced by this reader.
 
-## Production routing (v2.0)
+## Production routing (v2.1)
 
 First resolve the current request, including any pending choice. Route by **what the user wants back**, not by uploaded file type or a lone keyword. A clip can be evidence, an edit master, a boundary or a motion guide. The table controls scope and output ahead of generic workshop/path templates. Global evidence, consent, user locks and safety rules always apply. All files below are internal to `references/`. Read just the relevant sections; never print this routing.
 
@@ -90,6 +92,7 @@ Resolve three separate choices in order. Later choices cannot widen earlier ones
 |---|---|---|
 | Review or revise **text**, no rendered take required | Read the submitted draft and the applicable rule only. For length use `Prompt Compression` in `references/style_patterns.md`. | For critique, cite conflicting or redundant text and stop. For a patch, return the changed passage; rewrite the whole only when requested. Ask for missing text, not a video. |
 | Only select scenes, build a structure table or plan coverage | Use `Long Novel Entry Decision` in `references/style_patterns.md` for adaptation. Preserve selected coverage, running time and known anchors. | Requested plan only. No path/ratio question unless it changes this plan. |
+| Diagnose prompt vs execution, compare take and export, or review a production | Read `production_review.md` → Attribute a failure; for retrospectives also Close a production loop. For actual take review apply Take diagnosis. | Evidence and requested next steps only. No automatic edit or generation. |
 | Review a generated take: “符合要求吗”, “只分析” | `generation_repair.md` → Take diagnosis. Compare brief and available evidence. | Findings and limits, no unsolicited rewrite. |
 | Repair a failed generation or revise its prompt | Take diagnosis → Repair decision in `generation_repair.md`. Still fixes instead use Reference Image Result Repair in `reference_first_video_workflow.md`. | Correction to requested scope, not an automatic retelling. |
 | Change existing footage in place: “只改第3到6秒” | Local edit in `generation_repair.md`. Keep source time and untouched content. | Edit instruction, not a new shot prompt. |
@@ -113,7 +116,7 @@ When supplied video/audio will guide a new generation, or several media types ne
 
 Follow Production routing for subsequent story, source, repair or review requests. Revising a draft without a rendered result is a text revision, not evidence of generation failure.
 
-For generated-video attribution, or an emotional true one-take involving near/far attention, approaching characters or shared-object contact, also read `references/one_take_emotional_coverage.md`. Audit readable emotional coverage, world-space facing/gaze, contact ownership and camera travel time; distinguish framing, zoom and focus transfer. Do not impose elaborate movement on simple or deliberately locked shots.
+For generated-video attribution, also apply "Attribute a failure" in references/production_review.md. For attribution or an emotional true one-take involving near/far attention, approaching characters or shared-object contact, also read `references/one_take_emotional_coverage.md`. Audit readable emotional coverage, world-space facing/gaze, contact ownership and camera travel time; distinguish framing, zoom and focus transfer. Do not impose elaborate movement on simple or deliberately locked shots.
 
 If the user provides or describes a generated reference image and asks to fix it, use `Reference Image Result Repair` in `references/reference_first_video_workflow.md`: preserve approved visual facts, change only the failed field and its physical dependents, and do not redesign the asset from scratch unless the failure is foundational.
 
