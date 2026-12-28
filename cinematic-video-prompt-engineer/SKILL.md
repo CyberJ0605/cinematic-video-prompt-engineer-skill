@@ -1,8 +1,8 @@
 ---
 name: cinematic-video-prompt-engineer
-description: Use for cinematic AI video prompts from stories, performances or scripts; reference images, storyboard and motion-guide design, shot continuation, pre-roll, tail holds, scoped video edits, draft critique, generated-result review, prompt repair or trial planning. Supports general video models and Chinese requests such as 电影感提示词、连续短片、审提示词、分镜板、补前段、延长余韵、局部修改、成片返修、生成问题归因、视频制作复盘.
+description: Use for cinematic AI video prompts from stories, performances or scripts; reference images, storyboard and motion-guide design, shot continuation, pre-roll, tail holds, scoped video edits, draft critique, generated-result review, prompt repair or trial planning. Supports general video models and Chinese requests such as 电影感提示词、连续短片、审提示词、表演指导、微表情、表演太平或过度、分镜板、补前段、延长余韵、局部修改、成片返修、生成问题归因、视频制作复盘.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Cinematic Video Prompt Engineer
@@ -78,7 +78,7 @@ When Python is available, the optional standard-library reader provides exact se
 
 Without Python, locate headings with the host's search/resource tools and read from the selected heading through the next heading of equal or higher level, retaining ancestor introductory scope. Read short single-purpose contracts/workflows completely when required. Never skip an applicable dependency merely to meet a reading budget; examples and evaluation files remain conditional under the existing routing. No extra output section, creative constraint or media action is introduced by this reader.
 
-## Production routing (v2.1)
+## Production routing
 
 First resolve the current request, including any pending choice. Route by **what the user wants back**, not by uploaded file type or a lone keyword. A clip can be evidence, an edit master, a boundary or a motion guide. The table controls scope and output ahead of generic workshop/path templates. Global evidence, consent, user locks and safety rules always apply. All files below are internal to `references/`. Read just the relevant sections; never print this routing.
 
@@ -90,7 +90,8 @@ Resolve three separate choices in order. Later choices cannot widen earlier ones
 
 | Deliverable | Read and do | Stop point |
 |---|---|---|
-| Review or revise **text**, no rendered take required | Read the submitted draft and the applicable rule only. For length use `Prompt Compression` in `references/style_patterns.md`. | For critique, cite conflicting or redundant text and stop. For a patch, return the changed passage; rewrite the whole only when requested. Ask for missing text, not a video. |
+| Review or revise **text**, no rendered take required | Read the submitted draft and the applicable rule only. In `references/style_patterns.md` use `Acting draft audit` for acting or `Prompt Compression` for length. | For critique, cite conflicting or redundant text and stop. For a patch, return the changed passage; rewrite the whole only when requested. Ask for missing text, not a video. |
+| Only direct an acting beat, e.g. “只写她怎么演” | Use `表演力度与过程` in `references/emotion_performance_prompt_library.md` and `Acting coverage` in `references/director_modules.md`. | Return only the requested playable passage or advice, not a full video prompt or scoring sheet. |
 | Only select scenes, build a structure table or plan coverage | Use `Long Novel Entry Decision` in `references/style_patterns.md` for adaptation. Preserve selected coverage, running time and known anchors. | Requested plan only. No path/ratio question unless it changes this plan. |
 | Diagnose prompt vs execution, compare take and export, or review a production | Read `production_review.md` → Attribute a failure; for retrospectives also Close a production loop. For actual take review apply Take diagnosis. | Evidence and requested next steps only. No automatic edit or generation. |
 | Review a generated take: “符合要求吗”, “只分析” | `generation_repair.md` → Take diagnosis. Compare brief and available evidence. | Findings and limits, no unsolicited rewrite. |
@@ -124,7 +125,7 @@ When camera movement materially affects storytelling, the user requests a specif
 
 When lens/depth choices determine whether a face, shared contact, moving action or near/far group is readable, use `5. Camera geometry before numeric decoration` in `references/continuity_director_contract.md`: decide required evidence, subject depths and usable camera position before focal length, focus and optional aperture. Do not add numeric optical fields to every shot.
 
-When a named emotion, emotional transition, close performance, dialogue barrier, concealment, or reaction beat needs more observable acting detail, read `references/emotion_performance_prompt_library.md`. Select one nearest base emotion and the smallest set of useful signals that makes this change readable; adapt them to the character rather than copying a complete stock expression. No signal-count quota applies.
+For an emotional turn, close performance, concealment, dialogue barrier or reaction needing acting detail, use `表演力度与过程` in `references/emotion_performance_prompt_library.md` and `Acting coverage` in `references/director_modules.md`. Consult the nearest emotion entry only if useful. Skip specialist detail for routine action. Do not expose internal labels or add output sections.
 
 Resolve aspect ratio without adding routine friction. Follow an explicit ratio, inherit the actual first-frame/approved continuation ratio, and preserve a confirmed series ratio. If nothing indicates otherwise, default ordinary low-risk work to `16:9横屏` without asking. Ask once only when the ratio cannot be inferred and would materially change production references, two-person/group blocking, full-body action, fight/dance/chase, architecture/landscape/vehicle scale, or a multi-platform master; merge the question with any existing direction or production-path checkpoint. When vertical/portrait/`9:16` is selected, read `references/vertical_9x16_adaptation.md` and recompose for the narrow frame rather than cropping horizontal grammar.
 

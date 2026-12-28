@@ -379,9 +379,19 @@ Avoid:
 - pure black shadow with no beard, fist, or clothing detail
 - over-polished commercial rim light if the character should feel dirty and dangerous
 
+## Acting draft audit
+
+For a performance critique or a targeted text revision, read the user's actual passage first. Distinguish a missing direction from an intentional ambiguity. A text risk is not evidence that a model failed.
+
+1. Identify the intended reading, what each participant knows, and the first word or event that can change the performance. Check for an unearned result, a reaction before its trigger or a peak that accidentally continues into the next beat.
+2. Remove emotional labels mentally. Do the remaining actions communicate the intended subtext, or could concern look like mockery? Distinguish deliberate contradiction from accidental mismatch. Use `隐藏情绪与观众误读` in `emotion_performance_prompt_library.md` for concealment.
+3. Check the dominant cue against `Acting coverage` in `director_modules.md`: competing gestures, unreadable detail, identical reactions, unavailable sound and mouth actions that fight the actual syllables. A change may happen **during** speech, before it or after it. Preserve locked lines, timing, cuts and intended intensity. A word such as “大哭” is appropriate at an earned climax, not a banned term.
+
+Report only consequential issues. For critique alone, cite the phrase and the likely misreading; stop. When asked to explain and fix, pair each relevant original fragment with its risk and replacement. For “只给修改句”, return only the replacement. No mandatory checklist, extra confirmation or full rewrite.
+
 ## Performance Writing
 
-For a named emotion or a performance transition that needs more concrete observable cues, read `emotion_performance_prompt_library.md`. Use one nearest base emotion and the smallest readable signal set, adapted to the character's motive, trigger, restraint, body condition and scene distance, without a count quota. The library supplements the systems below; it does not override character knowledge, dialogue timing, FACS restraint, biomechanics, or emotional causality.
+For an acting transition, use `表演力度与过程` in `emotion_performance_prompt_library.md`. If useful, adapt the closest emotion entry to the motive, trigger, restraint and body condition; use the smallest readable signal set without a count quota. Preserve character knowledge, dialogue timing, FACS restraint, biomechanics and emotional causality.
 
 When hesitation, recognition or a change of intention slows an ongoing action, distinguish performed tempo from playback speed: at normal playback, steps shorten or stop, weight settles and a held object's swing subsides. Choose only the cues relevant to the action. Decide camera speed/steadiness separately; it may respond to the performance without automatically creating slow motion, an impact hold or a speed ramp. Preserve explicitly requested slow motion or time distortion.
 

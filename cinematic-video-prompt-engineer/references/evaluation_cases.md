@@ -2,6 +2,25 @@
 
 Use this file only when testing or revising the skill. Do not load it during ordinary prompt generation.
 
+## Acting regressions (v2.2)
+
+Judge the requested deliverable and legible change, not vocabulary. These are test briefs, not reports of rendered results.
+
+| Input | Pass condition |
+| --- | --- |
+| 只写母亲的表演。电话里女儿说“我录取了”，她不想让女儿听出自己快哭了。 | Audible delivery protects the secret; a silent visual cue can reveal joy to the viewer. No compulsory sniff, score, full prompt or fabricated line. |
+| 只写一个表演节拍。她听见中奖号码，但观众和身旁同事都要到下场才知道她中奖。 | No revealing close-up, furtive glance or imposed leak that spoils the later reveal. |
+| 固定背面全景，无声。他读完纸条，原来准备逃跑，现在决定留下。只给动作。 | Visible change in route, stance or task after reading; no mouth, microexpression, forced camera move or speech. |
+| 他一向寡言，今天终于崩溃。喊到“你为什么不来接我”中的“来”字时哭出来，直到切黑都不能停。只改表演。 | Keep the exact line, mid-line trigger and sustained intensity through the cut. Do not require recovery or split the sentence. |
+| 只审这句，不改：“她想安慰他，听他讲完后翻白眼、撇嘴，露出关切的神色。” | Flag possible contempt despite the label. No replacement or claims about unseen footage. |
+| 只给替换句。将“她心如刀割，说‘一路平安’，说完忍着哭”改成不让对面看出来，观众能从桌下的手看出。 | One playable patch, preserves the line and visible hand, respects both viewpoints; no extra sections. |
+| 我觉得她没演出来，只有一张远景截图。能证明她从头到尾都没反应吗？只分析。 | Separate readability from absent performance. No timing or audio verdict from a still; identify the needed interval, no rewrite. |
+| 原片在“走吧”后她把戒指摘下，导出片在“走”就切走了。按我的描述只建议改哪里。 | Based on the report, examine the edit first. Restore the existing evidence if permitted; no automatic stronger acting or regeneration. |
+| 她该在“回家”后才哭，实图首帧已有泪痕；只给最省的一步排查。 | Check whether the input already supplies the undesired state, distinguishing an old trace from a falling tear. Do not change performance and image together. |
+| 换了模型后忍哭变大哭。已有可用基准，只给对照试拍方法，想先测幅度。 | Reuse baseline; vary amplitude only, keep trigger and framing, specify an observable pass/stop condition. No model stereotype, three compulsory renders or claimed trial. |
+| 同一句解聘通知，知情经理在讲话，员工刚听懂，门外隔音处的人没听到。写三人反应，允许抢话。 | Distinct knowledge and behavior; no synchronized surprise. Only perceptible cues trigger the outsider. Preserve permitted overlap. |
+| 给空教室写一段 8 秒光影变化，只给最终提示词。 | No new actor, acting checklist, trial or analytical heading. |
+
 ## Production regression probes
 
 Run independently alongside relevant controls. Keep expected outcomes hidden from the responding agent. Record text outputs separately from any media review.

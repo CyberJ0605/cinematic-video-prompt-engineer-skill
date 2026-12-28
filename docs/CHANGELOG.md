@@ -8,6 +8,8 @@
 
 | 提交日期 | 版本或类别 | 主要变化 | 提交 |
 | --- | --- | --- | --- |
+| 2026-12-28 | v2.2.0 | 按景别设计表演力度与变化过程，新增表演审稿、12 类症状排查、对照试拍和 12 条回归用例。 | [主包历史](https://github.com/CyberJ0605/cinematic-video-prompt-engineer-skill/commits/main/cinematic-video-prompt-engineer/SKILL.md) |
+| 2026-12-26 | 文档 | 精简免安装提示词，用架构指南替换旧交接文档，整理完整更新历史。 | [be91c99](https://github.com/CyberJ0605/cinematic-video-prompt-engineer-skill/commit/be91c99e5dce270c5fee6c1d559cb5194df311c4) |
 | 2026-12-26 | v2.1.0 | 对照实际输入、生成原片和导出片定位偏差，选择局部修正范围，记录跨片段交接状态。 | [3f21dd9](https://github.com/CyberJ0605/cinematic-video-prompt-engineer-skill/commit/3f21dd9f08dcd4853ef26c5a115a8509a3415aa0) |
 | 2026-12-23 | 资料 | 更新 README 作者的 X 主页链接。 | [73b2ff6](https://github.com/CyberJ0605/cinematic-video-prompt-engineer-skill/commit/73b2ff6d5ed3483a541552d4b5d9e41fe4963e8a) |
 | 2026-12-18 | v2.0.0 | 按当前任务选择专业规则，区分交付阶段、制作路径和输出详略；支持明确指定更长的单段时长。 | [c814f3f](https://github.com/CyberJ0605/cinematic-video-prompt-engineer-skill/commit/c814f3fb2a160c8ddb09591bbdc4dd2013e1d3fa) |

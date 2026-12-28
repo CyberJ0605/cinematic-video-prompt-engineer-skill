@@ -30,6 +30,12 @@
 | 成片出错应改提示词、素材还是剪辑？ | [制作复盘与交接](../cinematic-video-prompt-engineer/references/production_review.md)定位首次偏差，[生成返修](../cinematic-video-prompt-engineer/references/generation_repair.md)设计改法与复查 |
 | 改完规则怎样复测？ | [评测用例](../cinematic-video-prompt-engineer/references/evaluation_cases.md)、[实测输入](../cinematic-video-prompt-engineer/references/field_validation_inputs.md)、[实测检查点](../cinematic-video-prompt-engineer/references/field_validation_probes.md)，仅供维护时选用 |
 
+### 表演问题从哪里开始
+
+- **写新表演**：从情绪表演库的“表演力度与过程”选择适合的变化，再用导演模块的 `Acting coverage` 检查景别、视线、声音与可见动作。只写一拍时不扩成整场。
+- **审已有文字**：查 [创作规则库](../cinematic-video-prompt-engineer/references/style_patterns.md) 的 `Acting draft audit`，从具体措辞判断误读风险，不把风险当成成片事实。
+- **看已有成片**：在生成返修中先查 `Take diagnosis` 和 `Acting diagnosis`，区分反应、拍摄和剪辑问题。需要对照试拍时再查 `Trial design` 和 `Acting calibration`。维护时可按评测用例中的 `Acting regressions (v2.2)` 复查。
+
 例如排查一句对白错配，可在仓库根目录列出复盘章节，再只读归因部分：
 
 ```sh

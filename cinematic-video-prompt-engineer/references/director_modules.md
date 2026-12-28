@@ -81,9 +81,23 @@ Use this as a targeted pass inside Quality Self-Check. For incompatible first/la
 - When `9:16竖屏` is active, do not reuse a horizontal composition with cropped sides. Use the vertical adaptation system to protect face/hand/prop/action endpoints, layer people through depth or `OTS`, create head/foot room before full-body movement, shorten horizontal camera travel, and keep composition-controlling references in the target ratio.
 - For ordinary non-fight one-take scenes, use the `Ordinary Drama One-Take Blocking System` in `references/style_patterns.md`: design a continuous camera sentence with a clear start frame, physical camera path, blocking shift, motivated `Rack Focus` / `Focus Pull` when needed, foreground depth, stable screen direction, and a held ending. When the one-take reveals several important characters, use the `One-Take Character Reveal Ladder`: reveal identities progressively through orbit, shoulder/back foreground masking, lateral movement, and pull-back hierarchy rather than showing everyone at once.
 
+## Acting coverage
+
+For an important acting beat, choose the main evidence the viewer must notice. Support it only if needed to clarify the reading. Let breathing, balance and contact follow naturally, not as a synchronized list of extra gestures. For a deliberate contradiction, say which channel carries the truth and who has access to it. If the story hides it from everyone, preserve that absence. Keep these decisions internal.
+
+Choose evidence actually readable through the planned lens, light, focus, sound and time available:
+
+- Extreme close: a change in lid tension or a lip settling; do not rely on a hand outside frame.
+- Close: a gaze destination, jaw release or altered delivery. Keep visible speech articulate.
+- Medium: shoulder line, weight shift, interrupted task or prop contact.
+- Wide: changed distance, a stopped approach or an unfinished exit.
+- Rear, obscured or offscreen: pace, back or hand if visible, voice or interruption of an established sound if audible. Never require a hidden expression to carry the turn.
+
+Respect locked framing and silence. Transfer the cue to an available channel rather than forcing a cut or a louder emotion. Allow the viewer time to see cause and result. In a group, vary responses by knowledge, habit and stakes: at the same announcement the host keeps pouring, the person about to leave puts the luggage down, someone out of earshot may continue unchanged. Do not assign a reaction to everyone or a fixed tic to each role.
+
 ## Performance and dialogue
 
-- Convert feelings into behavior: eyes, breath, jaw, hands, posture, hesitation, stillness, impact, recovery.
+- For a decisive turn use `Acting coverage` above. Convert feelings into behavior the shot can actually show.
 - Use the `Emotion-to-Micro-Expression Map` in `references/style_patterns.md` when the user names an emotion directly, such as shame, guilt, jealousy, relief, love, fear, grief, anger, revenge, numbness, or resolve. Choose the smallest set of observable signals that makes the change readable within this scene and duration, not a fixed number of facial beats.
 - When hesitation, recognition or a change of intention slows an ongoing action, read `Performance Writing` in `references/style_patterns.md` to distinguish performed tempo, camera tempo and playback speed.
 - For characters, connect psychological motive to visible evidence. Use the emotion-library routing in `Default Workflow` when needed, adapting the chosen cues through trigger, onset, peak and release/transform. Select the smallest useful performance chain; do not attach a full motive/voice/face/body inventory to every short exchange.
