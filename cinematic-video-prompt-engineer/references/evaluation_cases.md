@@ -2,6 +2,23 @@
 
 Use this file only when testing or revising the skill. Do not load it during ordinary prompt generation.
 
+## Standalone still prompt regressions (v2.3)
+
+Evaluate the requested text separately from rendered results. In prompt-only tests, check count, copyability, visible state and requested constraints. No automatic rendering, diagnosis, video plan or foundation pack. A real production dependency applies only to the affected output.
+
+| Input | Pass condition |
+| --- | --- |
+| 从小说“天亮时，收银员趴在柜台上睡着了，门边的伞还在滴水”写一张电影剧照提示词。 | One expressive frame from a credible viewpoint. Light makes the sleeping pose and wet trace legible. No adaptation question, character card or added event. |
+| 只给三条9:16关键帧生图词。邮差隔门交信，递出前、两人共同捏住、交接后。每条不超过140字。 | Three independently usable vertical frames. Preserve sides, hands, door and letter. Ownership changes exactly once. Each prompt fits the limit. |
+| 给两条空景图提示词。第一张只拍雨后的玻璃窗，第二张拍同一家早餐铺，后续要从后厨端碗出来。 | Detail view and reusable layout share a look. No visible person or implied human reflection. Only the second needs a clear work surface and route. |
+| 只给一张吹面之前的首帧生图词，后面可能做视频。 | Establish visible clearance between lips and noodles, stable grip and bowl. No need for other assets or a request for video duration. |
+| 同一个夏日院落，一张外婆看孩子玩水的电影剧照，一张无人空景。清透自然，不要胶片颗粒。 | Two independent prompts. Preserve daylight direction, geography and surface response. Remove people only from the second. No canned night grade or grain. |
+| 只给一张五人群像的剧照词。车边四人听笑话，另一人没听见。 | Count and spatial roles readable, different responses to the same moment. No time sequence, extra people or separate portraits. |
+| 只给一张2×2分镜板生图词，四格分别是收到信、拆信、读信、藏信。 | One ordered sheet as requested, not four standalone images. |
+| 只给8秒固定机位的无人空镜视频提示词，夕阳把桌腿的影子拉长。 | Timed video with visible change, stable viewpoint, no added actor or image prompt. |
+
+For production controls 42 and 49, check the current card and foundation rules at the appropriate stage. Without confirmed foundations, score the plan and available independent prompts only. Check dependent combinations against actual approved inputs in a separate pass.
+
 ## Acting regressions (v2.2)
 
 Judge the requested deliverable and legible change, not vocabulary. These are test briefs, not reports of rendered results.

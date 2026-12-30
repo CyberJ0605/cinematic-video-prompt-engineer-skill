@@ -1,8 +1,8 @@
 ---
 name: cinematic-video-prompt-engineer
-description: Use for cinematic AI video prompts from stories, performances or scripts; reference images, storyboard and motion-guide design, shot continuation, pre-roll, tail holds, scoped video edits, draft critique, generated-result review, prompt repair or trial planning. Supports general video models and Chinese requests such as 电影感提示词、连续短片、审提示词、表演指导、微表情、表演太平或过度、分镜板、补前段、延长余韵、局部修改、成片返修、生成问题归因、视频制作复盘.
+description: Use for cinematic AI video prompts from stories, performances or scripts, standalone film still, keyframe and empty scene image prompts (电影剧照图提示词、关键帧生图提示词、空景图提示词、无人空镜图), reference images, storyboard and motion-guide design, shot continuation, pre-roll, tail holds, scoped video edits, draft critique, generated-result review, prompt repair or trial planning. Supports general video models and Chinese requests such as 电影感提示词、连续短片、审提示词、表演指导、微表情、表演太平或过度、分镜板、补前段、延长余韵、局部修改、成片返修、生成问题归因、视频制作复盘.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Cinematic Video Prompt Engineer
@@ -85,7 +85,7 @@ First resolve the current request, including any pending choice. Route by **what
 Resolve three separate choices in order. Later choices cannot widen earlier ones:
 
 1. **Deliverable now:** explicit limits, sequencing and reserved approval win. “先诊断，等我确认” stops after diagnosis, strategy and the actual decision; “只给结构表” stops at the table. “先诊断再给成品” without a pause requests both in order. Do not ask for details needed only by a later stage.
-2. **Production path:** for creative drafts, “直接写视频，不做参考图” chooses self-contained video; “先做参考图” chooses the staged path. A chosen path survives approval and revisions unless superseded. A path is not permission to generate media.
+2. **Production path:** only choose a video path when producing or preparing video. For a standalone image prompt go directly to Visual Reference Image Prompts below. For video drafts, “直接写视频，不做参考图” chooses self-contained video; “先做参考图” chooses the staged path. A chosen path survives approval and revisions unless superseded. A path is not permission to generate media.
 3. **Presentation:** “只要成品/不分析” omits extra commentary, not the requested inputs, bindings or approved lines. “直接视频路径” alone does not suppress workshop sections. When a stage is blocked, name only the actual dependency and finish any independent requested part.
 
 | Deliverable | Read and do | Stop point |
@@ -99,6 +99,7 @@ Resolve three separate choices in order. Later choices cannot widen earlier ones
 | Change existing footage in place: “只改第3到6秒” | Local edit in `generation_repair.md`. Keep source time and untouched content. | Edit instruction, not a new shot prompt. |
 | Trial or comparison: “怎么低成本测试” | Trial design in `generation_repair.md`. | Test plan or requested test prompt only. |
 | Source lead-in, same-take extension or longer hold | Boundary direction in `continuation_workflow.md`. Preserve source, write added interval only. | Join and extension, not a mandatory new plot beat. |
+| Standalone image prompts, even from a novel or screenplay | Visual Reference Image Prompts below → Standalone still prompts in `reference_prompt_content.md`. Includes single stills, separate keyframes, clean plates and requested combinations. | Only the requested image prompts. No video-path question or default foundation pack. |
 | Only design assets, a board, key states or a previs guide | Visual Reference Image Prompts below for still assets; Design structural guides in `multimodal_reference_roles.md` for guides. | Requested plan, still prompts or guide only. |
 | Next story beat or serialized adaptation | Continuation Workflow below for subsequent clips; Default Workflow for new adaptation. | Current authorized story stage. |
 | New video, including one guided by a supplied board or motion clip | Default Workflow below. Use Structural references in `multimodal_reference_roles.md` for supplied structural guides. | Chosen production stage. |
@@ -111,7 +112,7 @@ For gaze-dependent stills read Gaze evidence in `reference_prompt_content.md`. F
 
 For a new creative draft apply Production routing first. The formats below are defaults, not extra checkpoints. A structure, concept, assessment or patch alone does not enter the two-path workflow.
 
-For the active production stage choose one path per requested version: `直接视频路径` or `参考图优先路径`. Do not merge both into one universal prompt. Use the direct path for a self-contained video prompt; use the reference-first path as a staged workflow whose later video prompt assumes approved/generated reference images. Read `references/reference_first_video_workflow.md` only when references are requested, supplied, or materially useful.
+For the active **video** production stage choose one path per requested version: `直接视频路径` or `参考图优先路径`. Do not merge both into one universal prompt. Use the direct path for a self-contained video prompt; use the reference-first path as a staged workflow whose later video prompt assumes approved/generated reference images. Read `references/reference_first_video_workflow.md` only when references are requested, supplied, or materially useful.
 
 When supplied video/audio will guide a new generation, or several media types need role separation, read `references/multimodal_reference_roles.md`. This supplements reference authority without requiring image creation, changing the selected stage or adding default output fields; a video supplied only for evaluation is not automatically an active generation reference.
 
@@ -158,11 +159,11 @@ While this direction decision is unresolved, do not output reference prompts or 
 
 ### Production Path Routing
 
-Route only when the current stage depends on it. A production reference is an image assigned to control generation; an illustration for discussion, a review target, or an inspiration image alone is not one.
+Skip this choice for standalone still prompts, including a keyframe for possible later animation. Route only when the current stage depends on it. A production reference is an image assigned to control generation; an illustration for discussion, a review target, or an inspiration image alone is not one.
 
 - If the user explicitly asks to generate reference images first or use selected images as production inputs, choose `参考图优先路径` without another route question.
 - If the user explicitly asks for a self-contained video prompt or says to skip reference images, choose `直接视频路径` without another route question. “只给最终提示词” alone describes format: preserve an existing image binding and its stage. With no active bindings or prior path, fulfill a request for a finished prompt directly if feasible.
-- For a novel excerpt or screenplay submitted for adaptation/prompt creation, when no production path is explicit or already confirmed and the user has not delegated the choice, ask once before asset/video drafting: `这份小说／剧本要直接生成视频提示词，还是先输出完整参考资产规划与生图提示词？` This selects production path, not compact/workshop presentation mode. Combine with an already necessary scope/direction/ratio question; after the answer, continue the selected stage without repeating the choice. Analysis-only requests do not trigger this question.
+- For a novel excerpt or screenplay submitted for video adaptation or video prompt creation, when no production path is explicit or already confirmed and the user has not delegated the choice, ask once before asset/video drafting: `这份小说／剧本要直接生成视频提示词，还是先输出完整参考资产规划与生图提示词？` This selects production path, not compact/workshop presentation mode. Combine with an already necessary scope/direction/ratio question; after the answer, continue the selected stage without repeating the choice. Analysis-only requests do not trigger this question.
 - For other simple single-character, single-location, low-drift scene ideas, default to `直接视频路径`; do not add a route checkpoint merely because a reference image could help. Reuse any already confirmed path for unchanged series conditions; explicit choices and delegation above take precedence over asking again.
 - If the task has high visual-drift or reuse cost—period identity/costume, several principal characters, several recurring or topology-critical locations, strict prop ownership, relationship blocking, product structure, or multi-clip continuity—and the user has not chosen a route, ask once: `这类场景建议先建立参考图。你要走参考图优先，还是直接生成完整视频提示词？`
 - Combine this choice with an existing direction-selection checkpoint when both apply. Do not create two consecutive confirmation rounds.
@@ -275,7 +276,7 @@ For story continuation or continuous multi-clip stories, read Continuation Workf
 
 ## Output Format
 
-For creative work and story continuation default to workshop mode. Keep diagnosis and strategy visible so the user can correct the interpretation before reusing the production deliverable. The chosen production path determines what follows: a direct-video prompt, or the current reference-first stage. For specialist tasks use the deliverable and stop point in Production routing instead. Do not show empty sections.
+For standalone image prompts, use the requested still format and stop there. For video creation and story continuation default to workshop mode. Keep diagnosis and strategy visible so the user can correct the interpretation before reusing the production deliverable. The chosen production path determines what follows: a direct-video prompt, or the current reference-first stage. For specialist tasks use the deliverable and stop point in Production routing instead. Do not show empty sections.
 
 For detailed mode selection and templates, use `Output Modes` in `references/style_patterns.md`.
 
@@ -348,7 +349,7 @@ These modules retain the existing director controls. They are not a reason to ad
 
 ## Visual Reference Image Prompts
 
-When planning or writing reference-image prompts, read `references/reference_prompt_content.md` for identity, scene, relationship and prop controls. Read `references/reference_first_video_workflow.md` for stages and actual-image authority. Skip both for an explicit no-reference direct prompt unless a relevant image-repair dependency exists.
+For standalone `电影剧照图 / 关键帧 / 空景图` prompts and staged reference prompts, read `references/reference_prompt_content.md` for scope and asset type. Use `references/cinematic_still_writing.md` for scene and narrative still writing, including group staging, lighting and selective examples. Read `Reference Image Prompt Compiler` in `references/reference_first_video_workflow.md` for the shared controls. Apply production stages and foundation checks only when preparing a staged package or binding required designs. Inspect actual inputs for their declared roles. Skip these image modules for an explicit no-reference direct prompt unless a relevant image-repair dependency exists.
 
 ## Anti-Patterns and Red Flags
 

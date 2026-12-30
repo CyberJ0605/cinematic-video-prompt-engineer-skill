@@ -144,7 +144,9 @@ Do not over-describe lighting by default. Lighting language should be proportion
 
 ### Lighting Detail Budget
 
-Choose one level before writing the final prompt:
+For film stills, scene plates and keyframes select detail by what the image must make legible. Follow the light from a plausible source through any occluder to the subject or action surface. Show the resulting shadow, bounce or material response where it explains the image. For example, leaf gaps break sunlight across a courtyard, a wet rim catches a small highlight and reflected light keeps a shaded face readable. A reflection, a dark interior or an unlit edge can be as important as an added light. Keep a shared look across related frames, varying the visible effects by viewpoint and surface. See `cinematic_still_writing.md` for contrasting examples.
+
+Choose one level for the lighting description within the prompt. The level does not cap the full image description.
 
 1. **Minimal / one phrase**: use for ordinary rooms, fast action, phone calls, domestic suspense, short emotional beats. Example: `低照度小黑屋，门缝冷光和手机屏光只勾出脸部轮廓，背景保留暗部细节。`
 2. **Standard / one compact sentence**: use when light helps mood but is not the main subject. Mention source, direction, what is readable, and shadow mood in one sentence.

@@ -1,6 +1,6 @@
 # Reference-First Video Workflow
 
-Read this file only when the user requests reference images, supplies reference images, or the production-path router identifies a high-drift task where references materially improve control.
+For standalone still prompts use the shared compiler and any relevant actual-reference rules. Follow `Standalone still prompts` in `reference_prompt_content.md` for the deliverable. The video stages below apply when preparing video. Keep actual confirmed dependencies for production combinations.
 
 ## Purpose
 
@@ -82,7 +82,7 @@ When a confirmed foundation changes, trace which existing combinations and compi
 
 ## Reference Image Prompt Compiler
 
-Compile each image prompt in this order, omitting fields that do not serve that asset:
+Use these controls internally. Write the result in natural visual order for the requested image, omitting fields that do not serve that asset. For narrative frames and scenes apply `cinematic_still_writing.md`. A vivid standalone still may end at its strongest moment. For video work privately rehearse the next action and camera path before committing the still. Keep the required contact, load-bearing posture, sightline, direction of travel and room for change visible where they matter. For a tail state check what has already changed and what must remain for continuity.
 
 1. image type and single production purpose
 2. only the stable anchors controlled by that image
@@ -93,12 +93,14 @@ Compile each image prompt in this order, omitting fields that do not serve that 
 7. material behavior that affects continuity, such as layer, weight, wear, wetness, reflectivity, or contact
 8. a short scene-specific exclusion list
 
-Prefer specific nouns, physical relationships, and source-based light over generic labels such as `电影感`, `高级感`, `史诗感`, `大师级`, `8K`, or `高度细节`. The image should remain specific after generic quality words are removed. Default principal-character multi-view cards follow `character_card_prompts.md` and are the scoped exception to one-frame composition. Other assets use one standalone frame unless the user requests a sheet/storyboard; do not combine several asset types on one canvas. The card's portrait layout does not impose that ratio on other assets or the video. Do not impose English-only image prompts.
+Prefer specific nouns, physical relationships, and source-based light over generic labels such as `电影感`, `高级感`, `史诗感`, `大师级`, `8K`, or `高度细节`. The image should remain specific after generic quality words are removed. Default principal-character identity cards follow `character_card_prompts.md` and are the scoped exception to one-frame composition. Other assets use one standalone frame unless the user requests a sheet/storyboard; do not combine several asset types on one canvas. The card's portrait layout does not impose that ratio on other assets or the video. Do not impose English-only image prompts.
 
 Use type-specific information budgets as selection gates rather than one template for every image. The listed fields are maxima and candidate categories, not a requirement to fill every slot. Keep the exclusion list to the few likely failures for that asset—normally 3-6 failure classes—and remove generic negatives that do not protect production use.
 
 - `人物角色卡/定妆图`: principal/recurring characters use `character_card_prompts.md` directly, without a mandatory preceding single portrait. A simpler single image remains appropriate for supporting/face-only tasks or explicit requests. Keep useful identity/costume anchors and a neutral baseline; no second identity, story interaction or elaborate narrative background. If costume construction matters, describe visible layers, fasteners, material, fit and current state, removing non-recurring decoration. A same-identity multi-view card is one foundation asset, not a relationship/scene combination; confirm its actual design before dependent images.
-- `纯场景图`: select the necessary topology/light anchors and story-relevant environmental traces under `Scene photography and lighting execution` below. Clarify entrances, exits, depth, action path and obstacles; use `无人物` for a clean plate. Do not clutter the room with objects that do not affect later blocking or story.
+- `纯场景图`: select the necessary topology/light anchors and story-relevant environmental traces under `Scene photography and lighting execution` below. For a production layout clarify entrances, exits, depth, action path and obstacles. Use `无人物` for a clean plate. Do not clutter the room with objects that do not affect later blocking or story.
+- `电影剧照图` captures one story beat from a believable viewpoint. Choose a revealing gesture, spatial relationship or material trace even when the image will never be animated.
+- `多人群像` anchors the count, distinctive visible cues, positions and ownership. Group by event and depth. Separate who knows, reacts, waits or is occupied. Preserve legibility of the decisive exchange.
 - `双人关系图`: lock one relationship axis, screen-left/right positions, height/distance, eye lines, and one contact or no-contact state. Choose one visual center and one composition decision produced by the relationship pressure; do not turn it into two independent fashion portraits.
 - `首帧/关键帧图`: use one main action state, one secondary story clue, one principal composition decision, one motivated primary light source, and 2-3 decisive environment facts. A keyframe may imply what just happened and what may happen next, but should not try to depict several time beats at once.
 - `关键道具/产品图`: lock identity, scale, material, orientation, readable marking when essential, wear/state, owner or placement when relevant, and one clear viewing angle. Do not add a decorative story scene unless context is required to judge scale or use.
@@ -114,7 +116,7 @@ Use these questions to choose camera position and layering; do not print the ana
 
 ### Scene photography and lighting execution
 
-For scene assets, combine spatial usability with the existing `Visual Style Integration` and `Lighting Detail Budget` in `style_patterns.md`; read those complete sections when drafting. Write only useful choices in a compact paragraph, not a camera/lighting parameter table.
+For a standalone atmospheric empty view, select only the spatial anchors needed by that view. The reusable plate lens and coverage recommendations below apply to production layouts. For scene assets, combine spatial usability with the existing `Visual Style Integration` and `Lighting Detail Budget` in `style_patterns.md`; read those complete sections when drafting. Write only useful choices in a compact paragraph, not a camera/lighting parameter table.
 
 - Choose a feasible main viewpoint, framing and foreground/midground/background relation that reveals depth and a content-matched visual center. Show necessary entrances, furniture relations and action clearance; do not default to a featureless wide room inventory, gratuitous extreme wide-angle distortion or blur that conceals topology. A scene plate's viewpoint is not a command to lock the video's later shots.
 - For reusable scene plates, favor a rectilinear wide-angle view and deep focus. Specify a moderate-to-small aperture (typically f/8–f/11) and a practical wide focal length (often 24–35 mm full-frame equivalent), adjusted to room size. Keep near, middle and far spatial anchors legible. Include as much useful layout as the physical viewpoint allows, especially doorways, routes, furniture boundaries and fixed prop positions. Check the rendered plate for soft or hidden spatial anchors. For opening or action keyframes, choose focal length and aperture from the intended shot, performance and evidence; retain sharpness on story-critical faces, contacts or props.
@@ -171,6 +173,8 @@ Activate when a window, doorway, glass surface or reflection reveals a space bef
 Case check: in a motorcycle arrival followed by an upstairs mahjong exchange, the four players are already seated when first seen through the upstairs window; entering the room reveals the same four, and the courier is the fifth person. A later window exit preserves the revealed wall/window geometry. Acceptable distant occlusion differs from an actually empty table. This case records reported failures; populated-reference repair remains unverified until a new video demonstrates it. Keep a successful camera route locked while repairing these states.
 
 ### Reference-to-Motion Physical Feasibility Audit
+
+Before drafting a production still, anticipate any indispensable motion using the checks below. Repeat against the actual returned pixels before binding. A viable variation in pose, light or location can replace the planned detail if it respects the brief and the selected image. If an essential contact or path is missing, identify the smallest repair. Keep the approved look and unaffected geometry.
 
 Before writing the timeline, reconstruct the visible starting geometry and test the intended motion:
 

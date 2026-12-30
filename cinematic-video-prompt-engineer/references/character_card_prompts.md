@@ -1,6 +1,6 @@
 # Principal Character Cards
 
-Use only when writing principal/recurring character image prompts. Default to one text-designed four-view card rather than a portrait followed by a second card-generation step. Respect an explicit single-view request; a brief supporting role, a face-only shot or an existing satisfactory asset may use a single image instead. Do not invent a card for a direct-video-only task.
+Use only for principal/recurring character identity assets. A film still, narrative keyframe or single scene portrait featuring that person uses the requested composition without a card layout. Default to one text-designed four-view card rather than a portrait followed by a second card-generation step. Respect an explicit single-view request; a brief supporting role, a face-only shot or an existing satisfactory asset may use a single image instead. Do not invent a card for a direct-video-only task.
 
 ## Design before layout
 
