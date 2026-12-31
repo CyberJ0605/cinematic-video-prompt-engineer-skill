@@ -225,7 +225,7 @@ If the failed field is foundational—wrong person, wrong era, unusable topology
 
 ## Static Information Deduplication
 
-In a `参考图驱动版` video prompt:
+For `参考图驱动版`, treat the approved image as a scoped source of static facts, not a reason to omit the setup required by a new shot. State what each actual image controls once, then spend detail on changes and their consequences. An identity image does not supply the room; a first frame does not establish a hidden reverse angle. For uncovered facts follow the coverage gate. Without references, supply the minimum independent identity, space, light and start state in the video text itself.
 
 Keep only:
 

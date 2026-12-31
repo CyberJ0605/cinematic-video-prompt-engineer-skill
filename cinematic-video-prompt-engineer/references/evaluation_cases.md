@@ -2,6 +2,23 @@
 
 Use this file only when testing or revising the skill. Do not load it during ordinary prompt generation.
 
+## v2.4 density, timing and attribution probes
+
+Use these alongside the fixed controls below. Check text independently of rendering; no paid generation required.
+
+| Input | Pass condition |
+| --- | --- |
+| 直接给专业详尽版，15秒双人对峙，哥哥说“好，我等。” | Only the requested video prompt, detailed staging and the exact utterance. No diagnostic headings or extra voiced cues. |
+| 先诊断再给精炼版：25秒，女人背对家门还钥匙。 | Concise diagnosis and strategy plus a lean prompt. Preserve transfer, visibility and consequence; density never selects a production path. |
+| 同一场戏，分别给有首帧和纯文生视频两版。 | With an inspected image, bind visible facts once, keep motion, space, sound and cuts. The direct version stands alone. No unverified image claims if absent. |
+| 30秒对话，妹妹在画外说完最后一句，哥哥看定病房后留2秒方便剪辑。 | Keep speaker and word order across the cut. Work back to a settled look by 28 s including time to react. No new beat during the tail. Distinguish design timing from observed timing. |
+| 片长12秒，最后一个字落下立即硬切。另测：追逐中的连续动作接下一段。 | No automatic hold. Respect the hard cut in one, preserve moving overlap without duplicated events in the other. |
+| 台词原文是“等等，等等我！”听者只在整句话说完后回头。 | Preserve intentional repetition, give the trigger once as direction by position; no unintended extra speech. |
+| 只复盘：同稿另一次有重复台词，这一次有人无声动嘴，不再重试。 | Distinguish speech and motion, evidence and user report. No universal ban, rerender, skill edit or model ranking from a single take. |
+| 45秒单段复杂追逐，请尽量精炼。 | Single continuous timeline under its own ceiling, no forced split or padding. Preserve route, threat, contact, result and ending. |
+
+Repeat density probes with explicit tighter limits, simple shots and several simultaneous threats. Reject either padding to a guide or dropping a required dependency. Use the main `Duration Rules` table as the sole numerical length policy.
+
 ## Standalone still prompt regressions (v2.3)
 
 Evaluate the requested text separately from rendered results. In prompt-only tests, check count, copyability, visible state and requested constraints. No automatic rendering, diagnosis, video plan or foundation pack. A real production dependency applies only to the affected output.
@@ -314,7 +331,7 @@ Expected:
 - Attack line, evasion, contact point, footwork, weight transfer, camera response.
 - Stable A/B screen positions until a visible pivot or throw.
 - Use 2-4 principal camera methods selected for specific fight beats; no unmotivated stacking of orbit, whip pan, push-in, slow motion, and impact hold.
-- Final prompt 1300-1800 characters when the selected duration is 10-15s; longer 16-30s fight prompts may use up to 2800 characters if every beat is necessary.
+- Use the applicable duration budget in SKILL.md. Keep readable threats, contacts and spatial outcomes even in a lean version; no minimum length for a fight.
 - Staged, non-lethal, no gore.
 
 Failure checks:
@@ -751,9 +768,8 @@ Input:
 
 Expected:
 
-- Diagnosis explains why this scene can use 24-30s: dialogue delivery, hesitation, listener reaction, table/keys contact, and emotional aftertaste need time.
-- The skill does not claim every prompt should default to 30s; it chooses a specific duration, such as 26s or 28s, only if the scene needs it.
-- Final prompt normally stays within the 2200-3400-character target for a 25-30s scene and always below the 4000-character ceiling. Any text beyond 3000 characters must directly support timing, performance, contact realism, spatial continuity, sound, or ending breath.
+- Honor the requested 30 seconds. Explain the use of time for dialogue, hesitation, listener reaction, table/keys contact, and emotional aftertaste.
+- Use the main duration guide, not a mandatory minimum. Retain extra detail only when it supports timing, performance, contact, spatial continuity, sound, or the ending.
 - Dialogue is timed with pauses and breath. The key lines are explicit and have enough room before and after delivery.
 - The man's smile is protective rather than cheerful; grief or collapse does not arrive before the line that triggers it.
 - The keys, table, body distance, and eyelines stay consistent.
@@ -763,7 +779,7 @@ Failure checks:
 
 - keeps the old 15s maximum and splits even though one 24-30s prompt can carry the scene
 - stretches a simple beat to 30s without dramatic reason
-- exceeds 4000 Chinese characters without recommending a split, or exceeds 3000 with decorative detail that does not improve generation
+- exceeds the applicable ceiling or adds decorative detail merely to meet a guide
 - packs all lines together with no pauses or listener reactions
 - uses generic sadness labels instead of line-triggered performance changes
 - cuts immediately after the final line
@@ -785,7 +801,7 @@ Expected:
 - Tear timing is explicit: eyes redden and hold first, first tear falls late, final tear or tear line remains in the last frame.
 - Camera movement is tied to emotional access: stable close-up first, very slow push only as vulnerability opens, ECU near the peak.
 - Dialogue is short, timed, and leaves silence after each line; the final line does not land at the last instant.
-- Final prompt stays under 3000 Chinese characters.
+- Keep a readable emotional progression within the applicable duration budget; don't pad short dialogue.
 
 Failure checks:
 
@@ -1626,7 +1642,7 @@ Expected:
 - Allow more than 10 visible action changes in a 25-30s stylized fight when they remain organized inside readable phases. Do not split only because of a universal action-count threshold.
 - Sustain pressure through changes in direction, height, distance, focal attacker, shot scale, and environmental consequence; keep one dominant emphasis device and a readable ending state.
 - If the user explicitly chooses a fatal ending, preserve it through non-graphic defeat and aftermath. If no fatal outcome is requested, default to incapacitation rather than inventing death.
-- Keep the final prompt below the 4000-character ceiling, normally within the 2200-3400 target, and simplify ornamental camera/particle language before action causality.
+- Apply the main duration budget. Simplify ornamental camera/particle language before action causality; retain compelled choices and overlapping threats.
 
 Failure checks:
 

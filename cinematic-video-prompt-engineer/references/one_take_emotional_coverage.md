@@ -17,7 +17,7 @@ Internally connect each important emotional beat to its visible proof, frame sca
 
 - Emotion words do not help if the face is outside the frame, too small, turned away or blurred during the beat. A waist crop containing a tiny photo does not guarantee emotional hand detail.
 - Include a hand/face close view when it carries the scene and the brief permits. Otherwise use readable medium/full-frame behavior. Do not mandate close-ups in an explicitly locked wide shot.
-- Reserve time to settle on evidence. Passing a face is not automatically performance coverage. Protect reaction time after the decisive word and 1–2 seconds of ending consequence.
+- Reserve time to settle on evidence. Passing a face is not automatically performance coverage. Fit the reaction and any usable post-reaction hold inside the runtime per `Duration Rules`; do not impose a hold across an intentional moving join or hard cut.
 - A true one-take means continuous time and camera path, not one shot size. Design continuous coverage phases rather than independent close-ups disguised as a single shot.
 
 ## World-space facing, gaze and screen position

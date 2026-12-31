@@ -34,7 +34,7 @@ Use time only when it improves generation clarity.
 - For multi-shot prompts: `镜头 01`, `镜头 02`, etc.
 - Each time block should contain a visible change: action, gaze, light, spatial relation, or sound.
 - Avoid stuffing unrelated story events into a single 30s prompt.
-- Do not end important dialogue or peak action exactly at the final second. Reserve 1-2 seconds for reaction, breath, silence, sound tail, or visual continuation.
+- Fit the final response and any requested edit room inside the clip. Use `Ending Breath` and the main `Duration Rules` for holds, continuing motion and deliberate hard cuts.
 - Time allocation should follow drama, not equal division. If a shot contains a line plus a complex action, give it more time or simplify it.
 - If the ending feels rushed, remove a detail or split the prompt instead of making the final beat abrupt.
 
@@ -1073,6 +1073,10 @@ Use this when the scene depends on spoken performance: accusation, rebuttal, con
 
 This system is especially useful for dialogue scenes from 10-30s. Use 16-30s only when the line delivery, listener reactions, pauses, and emotional curve genuinely need the extra time; keep shorter scenes short instead of stretching them.
 
+Direct only what changes the reading. An ordinary reply can share one sentence with its action. For a pivotal line choose the cue, an observable change and the listener's response. For difficult overlaps, concealed feelings or multi-stage reversals, expand only the affected beat using the controls below.
+
+Give each intended utterance once, with its speaker. Preserve scripted repetition, interruptions, exact language and line order. Separate performance notes from speech: use “电话次数稍加重” rather than restating a number as another spoken line. Keep a precise trigger word when timing would otherwise be ambiguous. If a line crosses a cut, mark the same voice continuing offscreen, with no restart or duplicated words. Direct the listener by the intended reaction, not a blanket ban on mouth movement.
+
 ### Three-Layer Prompt Structure
 
 For complex acting scenes, separate the prompt into three mental layers before writing the final copy:
@@ -1210,6 +1214,8 @@ Avoid:
 
 Dialogue word count and average speech rate are risk indicators, not hard ceilings. Do not automatically shorten dense dialogue when rapid speech, interruption, overlap, or emotional urgency is the intended performance.
 
+For dense exchanges rehearse each critical window privately: speaker and phrase → local delivery and breathing → action that can genuinely overlap → last audible syllable at the cut → visible listener and time for the consequence. Count a pause only once. If blocking interrupts speech, spend real time on it. Check the opening syllable, overlaps and final word against the intended edit, not just the total word count. Do not print a second dialogue transcript or planning table by default.
+
 Audit the actual playable timeline:
 
 - local pace for each phrase, including deliberate acceleration and deceleration
@@ -1255,7 +1261,7 @@ Lock who may enter whose space, whether touch is allowed, and what approach, ret
 
 ### Dialogue Across Cuts and Semantic Edit Points
 
-Let dialogue and editing share one emotional syntax.
+Let dialogue and editing share one emotional syntax. At a hard timecode, check which syllable or action can plausibly land there. At a meaning-led cut, estimate a matching time from the actual performance first. Resolve mismatches by rebalancing flexible beats, moving an unlocked cut or explicitly continuing the line over the listener. Never assign conflicting clocks and hope the model picks one.
 
 - A line may continue as offscreen dialogue across a reaction shot. Use a motivated `J-cut`, `L-cut`, or sound bridge when the listener's face is more important than the speaker's mouth.
 - Preserve voice direction, room reflection, distance, and speaker identity across the cut.
@@ -1337,7 +1343,7 @@ Bad pattern:
 
 ### Trigger Words and Delay
 
-When a line causes an emotional turn, mark the trigger word and delay the visible reaction by a believable fraction of time.
+When a line causes an emotional turn, locate the trigger by meaning or an exact word if necessary; let the listener register it before the visible reaction. Do not repeat full lines in direction notes.
 
 Examples:
 
@@ -2980,36 +2986,37 @@ Suggested English delivery rates:
 - 2-3 words/second: natural dramatic speech.
 - 3-4 words/second: urgent speech; avoid long lines at this speed.
 
-Add time beyond spoken words:
+Estimate only the pauses and actions that matter. These are examples, not automatic additions:
 
 - 0.3-0.8s before a difficult line for breath, eye contact, or hesitation.
 - 0.3-0.8s for a meaningful pause inside the line.
-- 0.5-1.5s after the line for the listener's reaction.
-- 1-2s at the end of the video for performance or editing room.
+- 0.5-1.5s for a listener to register a turn, possibly during a continuing line.
+- Follow `Ending Breath` for the final response and any separate editorial handle.
 
 Practical formula:
 
 ```text
-镜头所需时长 = 台词口播时间 + 说话前动作/停顿 + 对方反应 + 运镜完成时间
+依次排入口播、停顿、动作、反应和镜头；重叠部分只算一次。以最后一个必要事件完成的时间为准，再计可裁余量。
+例：从0秒开口说4秒，第2秒听到关键词，听者反应至第5秒，镜头在第4秒就位。若要1秒可裁尾部，共需6秒。
 ```
 
 Examples:
 
 ```text
-“我们尽力了，但她没能撑过来。”约14个汉字。
-克制、缓慢通知按2.5字/秒估算，纯口播约5.5秒；若镜头只有4秒，应缩短台词或拆分反应，不应强塞。
+“我们尽力了，但她没能撑过来。”不计标点12个汉字。
+按2.5字/秒，纯口播约4.8秒。4秒镜头放不下，可让句尾延续到反应镜头，或重新分配时间；不擅改原话。
 ```
 
 ```text
-“所以你们只是通知我。”约10个汉字。
-自然压抑语速按3字/秒约3.3秒，再留1秒沉默反应，镜头至少约4.3秒。
+“所以你们只是通知我。”不计标点9个汉字。
+按3字/秒约3秒，再留1秒沉默反应，合计约4秒；这1秒若是必要表演，就不算可裁余量。
 ```
 
 Rules:
 
 - Do not assign two substantial lines plus a complex body action to a 2-3s shot.
 - If dialogue runs long, apply `Execution Gates and Failure Recovery` in `SKILL.md`: simplify secondary controls first; edit supplied key lines only with user authorization, or resolve the concrete timing/scope conflict. Do not force faster speech merely to fit.
-- Important lines should finish before the final 1-2s ending breath.
+- Allow key speech to finish in time for its consequence and any edit room; honor intentional speech bridges and abrupt endings.
 - Offscreen dialogue still consumes time and must be budgeted.
 - Simultaneous overlapping lines should be short and intentionally motivated.
 
@@ -3028,11 +3035,11 @@ Prefer dynamic light over static adjectives. Say what the light does to the face
 
 ## Output Modes
 
-These are presentation examples for creative drafting after Production routing in `../SKILL.md`. Stage-only, analysis, source editing, trial and approval-first requests use their own stopping points. Never output a video template merely because another stage mentions a future video.
+These are presentation examples for creative drafting after Production routing in `../SKILL.md`. Stage-only, analysis, source editing, trial and approval-first requests use their own stopping points. Never output a video template merely because another stage mentions a future video. Pair any delivery mode with the independent `Video prompt density` in `../SKILL.md`. “只给成品” limits visible sections; “把提示词写短些” only shortens model input. Honor both when combined.
 
 ### 精简模式 / Compact Mode
 
-Trigger examples: `直接给提示词`, `不要分析`, `只要成品`, `精简版`.
+Trigger examples: `直接给提示词`, `不要分析`, `只要成品`, `精简模式`. Interpret an ambiguous “精简版” by what is being shortened; preserve an explicit request for analysis.
 
 Output:
 
@@ -3045,7 +3052,7 @@ Rules:
 
 - No visible diagnosis or strategy.
 - Preserve needed reference bindings inside the requested prompt. Do not drop approved lines, alter the production path or add other deliverables to satisfy a compact format.
-- Keep the final prompt compact and copy-ready.
+- Keep the prompt copy-ready at the requested density, including professional detail when requested.
 - Still run all diagnosis, timing, continuity, compression, and safety checks internally.
 
 ### 打磨模式 / Workshop Mode
@@ -3141,7 +3148,7 @@ Better:
 
 ### Open Answer, Completed Screen Beat
 
-Do not confuse a cliffhanger with an unfinished generation. Complete the immediate action, reveal the evidence, then hold the consequence for 1-2 seconds while the larger answer remains open.
+Complete the immediate action and show its consequence while the larger answer remains open. Follow the requested cut; do not truncate protected speech to manufacture suspense.
 
 ```text
 门被推开一条缝，里面传来她自己的声音；她立刻停手，指节仍压在门沿，门缝冷光落在湿润的眼睛里。声音继续一秒，画面停在她不敢推开也不敢后退的状态。谁在里面仍未回答。
@@ -3382,7 +3389,7 @@ Do not overuse inserts. In a 10-15s prompt, 1-2 inserts are usually enough.
 
 ### Ending Breath
 
-Do not end the video on a line delivery, sudden facial expression, or unfinished action unless the user explicitly wants an abrupt cut. Leave 1-2 seconds for:
+Distinguish the story beat from removable footage. Plan backwards from the requested cut per `Duration Rules`: what must finish on screen, then what can an editor safely trim? For example, if speech ends at 26.3 s and a gaze settles at 28 s in a 30 s clip, the response takes 1.7 s and the usable tail is 2 s, not 3.7 s. A deliberate hard cut needs no added wait. A moving join needs usable continuous movement, not a freeze. A quiet ending may use:
 
 - a silent reaction
 - breath settling
@@ -3392,7 +3399,7 @@ Do not end the video on a line delivery, sudden facial expression, or unfinished
 - a character choosing not to speak
 - a held reaction, sound cue, prop state, or unfinished action that can bridge into the next segment
 
-This is especially important for dialogue, crying, confession, shock, and confrontation scenes.
+For a reaction shot, specify the landing first (e.g. he turns toward the ward), then what continues (he watches it and exhales). A new look, spoken reply or other required beat consumes the supposed trim room. Leave the opening clean when a word might be clipped, unless immediate entry matters.
 
 ### Match-on-Action Editing
 
@@ -3665,7 +3672,7 @@ Read the final-prompt budget and `Duration Rules` in `SKILL.md` for all general 
 - Merge repeated labels.
 - Keep only the strongest sensory details.
 - Remove generic praise words like "高级", "震撼", "大片感" unless replaced by concrete light, motion, sound, or performance.
-- If more detail is required, split into multiple prompts instead of overloading one.
+- Judge density after binding any actual references. Expand fragile links such as a hidden handoff, listener change or simultaneous threat before considering extra shots. Split only as authorized when the required action cannot play or protected material cannot fit.
 
 ### Automatic Compression Ladder
 
@@ -3687,7 +3694,7 @@ Never remove first:
 - spatial direction and continuity anchors
 - attack-defense causality in fight scenes
 - the emotional reaction after the turning point
-- the final 1-2s breathing room
+- the required response and usable edit boundary, including any explicit hold or moving join
 
 Compressed formatting rules:
 
@@ -3703,7 +3710,7 @@ After compression, verify:
 - no missing cause-and-effect step
 - verify protected wording, language, speaker and order against the source; confirm speech, breathing and reactions still fit
 - character/prop positions remain clear
-- ending breath remains
+- the intended cut, reaction and any required handles remain
 - final prompt stays readable rather than becoming telegraphic fragments
 
 ## Character Consistency Bible
@@ -4207,8 +4214,9 @@ The sections below are a conditional reference menu, not a second full checklist
 - If dialogue crosses a cut, are offscreen voice direction, speaker identity, acoustic continuity, and the semantic reason for the cut clear?
 - If one sentence crosses a cut, is it divided into clear start/continuation fragments rather than accidentally repeated in full?
 - Do edit points follow trigger words, meaning shifts, voice breaks, listener impact, or withheld phrases rather than equal time slicing?
+- Is the planned cut compatible with actual phrase length, breath and on-screen action? Is any remaining edit time measured from the completed reaction, not automatically from the last word?
 - If tighter framing emphasizes psychological access, is that change earned? Other motivated framing choices remain valid; an emotional crack does not require a push-in or closer shot.
-- Are trigger words, emphasis, pauses, breath, gaze changes, facial/body reactions, and post-line state tied to the actual wording?
+- Do pivotal changes follow the actual wording, with enough specificity to time them but no accidental extra utterances?
 - If a character moves from anger/sarcasm/calmness into vulnerability, is there an emotion barrier and a believable crack before crying, confession, or collapse?
 - Are tears, voice breaks, outbursts, forgiveness, or surrender delayed until the line or reaction actually earns them?
 - Does the shot have enough time for dialogue, physical action, camera movement, and reaction without rushing?

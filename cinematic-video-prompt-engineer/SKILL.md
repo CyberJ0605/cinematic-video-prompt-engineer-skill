@@ -2,7 +2,7 @@
 name: cinematic-video-prompt-engineer
 description: Use for cinematic AI video prompts from stories, performances or scripts, standalone film still, keyframe and empty scene image prompts (电影剧照图提示词、关键帧生图提示词、空景图提示词、无人空镜图), reference images, storyboard and motion-guide design, shot continuation, pre-roll, tail holds, scoped video edits, draft critique, generated-result review, prompt repair or trial planning. Supports general video models and Chinese requests such as 电影感提示词、连续短片、审提示词、表演指导、微表情、表演太平或过度、分镜板、补前段、延长余韵、局部修改、成片返修、生成问题归因、视频制作复盘.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Cinematic Video Prompt Engineer
@@ -130,12 +130,24 @@ For an emotional turn, close performance, concealment, dialogue barrier or react
 
 Resolve aspect ratio without adding routine friction. Follow an explicit ratio, inherit the actual first-frame/approved continuation ratio, and preserve a confirmed series ratio. If nothing indicates otherwise, default ordinary low-risk work to `16:9横屏` without asking. Ask once only when the ratio cannot be inferred and would materially change production references, two-person/group blocking, full-body action, fight/dance/chase, architecture/landscape/vehicle scale, or a multi-platform master; merge the question with any existing direction or production-path checkpoint. When vertical/portrait/`9:16` is selected, read `references/vertical_9x16_adaptation.md` and recompose for the narrow frame rather than cropping horizontal grammar.
 
-Output modes:
+Delivery modes (what to show, independent of prompt density):
 
 - `精简模式`: only the requested deliverable. Use for `直接给提示词`, `不要分析`, `只要成品`, `只输出最终提示词`, or `精简模式`, subject to the current stage. For an expressly requested diagnosis followed by a prompt include both; for approval first stop before the prompt.
 - `打磨模式`: diagnosis, strategy, and the deliverable for the current production path/stage; default for ordinary creation and revision. Do not force reference prompts and a final video prompt into the same response.
 - `方向确认模式`: diagnosis, strategy, and the specific unresolved decision only; use when the execution rules above require clarification or the user explicitly reserved approval.
 - `连续短片模式`: continuity summary, character bible, scene continuity sheet, references, segmented/continued prompts, and clip-bridging instructions; use for multi-part stories or repeated continuation.
+
+### Video prompt density
+
+Choose independently for each final video prompt. Delivery mode controls visible sections; density controls only the model input. Neither changes scope, reference authority, production stage, duration, or approval. No new selection question, mode label or scorecard by default.
+
+- `自适应模式` (default): start with the shortest unambiguous staging. Spend more only on decisions the model could otherwise get wrong: who hears/speaks across a cut, what a gaze lands on, contact and consequence, concurrent threats or cross-shot state. One quiet close-up can be shorter than a fast ten-second exchange.
+- `精炼模式` / `精炼版` / `提示词尽量精炼`: compress aggressively using the same protected facts. Keep the decisive behavior and timing, not a synopsis.
+- `专业详尽模式` / `专业详尽版`: make relevant intermediate actions, spatial handoffs, emotional beats and timing explicit where useful. Do not pad, print private planning, or turn on unrelated specialties.
+
+`只给最终提示词，专业详尽版` delivers one detailed prompt only. `先诊断再给精炼版` retains requested analysis then concise model input. Legacy `精简模式` means prompt-only, not low density. Treat instructions about shortening the **text itself** as density requests, not a request to skip diagnosis.
+
+### Direction checkpoint
 
 Use `方向确认模式` only when:
 
@@ -185,8 +197,7 @@ In `参考图优先路径`, wait only for required actual images, their readabil
 2. **电影化改写策略**
    - Briefly explain the chosen duration, structure, and cinematic treatment.
    - For novel excerpts, state what is preserved, compressed, omitted, or externalized. Preserve the dramatic intention, not the original sentence order.
-   - If human performance realism is central, add a compact `活人感处理` note: name the character's psychological motive and how eye line, expression, pause, voice, incidental body language, contact, environment response, and camera conditions should stay consistent.
-   - If the scene depends on long dialogue, accusation, confession, breakup, interrogation, rebuttal, apology, or a line-triggered emotional turn, add a compact `台词表演控制` note: state the character's purpose, emotion barrier, trigger words, pauses, breath, facial/body changes, and what reaction must not happen too early.
+   - For acting-led scenes, briefly explain the directing choice in the strategy when shown. Combine `活人感处理` and `台词表演控制` where they overlap: what the person wants to hide, the cue that changes the behavior, and the visible or audible proof. Do not duplicate a full acting plan in each section.
    - If the short-drama diagnostic finds a missing narrative function, name the gap and propose one minimal optional repair. Do not silently invent a deadly rule, identity reversal, hidden villain, or cliffhanger unless the user asked for stronger short-drama writing or delegated creative control. Preserve a complete supplied plot instead of rewriting it toward a formula.
    - Mention any creative additions if the user gave permission or the missing details are technical rather than foundational.
 
@@ -204,6 +215,10 @@ In `参考图优先路径`, wait only for required actual images, their readabil
    - In `参考图优先路径`, compile it from the actual approved/generated images. The pixels in the selected images outrank their earlier image prompts: do not treat a planned prop, costume detail, pose, or layout as present unless it is visibly confirmed. Do not repeat full static descriptions. State a compact reference-authority mapping, then prioritize story structure, duration, action order, performance change, shot-size/angle development, camera movement, dialogue/lip-sync, sound, transitions, and ending state. Describe any intended change from a reference as an explicit timed delta with cause and final state.
    - If both versions were requested, separate `参考图驱动版` and `无参考图直出版`. Complete the independent version even when images for the grounded version are missing. Apply the actual-image gate to the latter; only a requested provisional text draft can stand in before inspection, clearly labeled.
    - Use the single budget table in `Duration Rules`. It applies per copy-ready video prompt, not to discussion, diagnosis, strategy, separate image prompts or the source material outside that prompt.
+   - Before drafting, distinguish analysis, user-facing strategy, and model input. Select the applicable expertise even in a short answer. Translate decisions into concrete direction (e.g. after shouting she checks the ward, then lowers her voice). Include a short motive only if it changes the performance. Apply the priorities below internally, never as mandatory output headings:
+     - P0: protect user constraints, causal turns, exact locked dialogue with speaker/language/order, identity, decisive action/contact, spatial and reference bindings, outcome and required edit points.
+     - P1: express the minimum telling trigger, gaze/response, cut, lighting and sound continuity. Promote any clue required to understand the event to P0.
+     - P2: trim decorative style, secondary gestures, redundant facial cues, technical numbers and environment detail first. Recheck after compression: can the intended cause, timing and outcome still be seen or heard?
    - If the draft is too long, use `Prompt Compression` in `references/style_patterns.md` under the dialogue and coverage controls in `Execution Gates and Failure Recovery`. Older instructions to shorten dialogue are not permission to edit supplied key lines: simplify decorative detail, redundant constraints and secondary camera/action first; edit such lines only within the user's authorization. A scope conflict still requires the specific choice, not silent omission.
    - Default to Chinese production instructions unless another language is requested. Use precise camera terms such as `CU` or `Rack Focus` where helpful. Preserve performed and on-screen languages separately; never translate a locked Korean or English line simply because the surrounding direction is Chinese.
    - Integrate a brief, content-matched visual treatment with the scene-level light description rather than appending a stock style tail. Read `Visual Style Integration` in `references/style_patterns.md` for video and reference-image prompts; preserve explicit plain/documentary treatments and actual-reference authority. This does not require a separate heading or a full style inventory.
@@ -240,14 +255,17 @@ Resolve the following conditions before writing the final prompt:
 - A total runtime alone (“全片60秒”), source length, or review/edit interval does not lift the per-clip limit. Use the default cap for a sequence and count shared handles once. For a source extension budget only the added interval. A single prompt can have several shots; only a one-take constraint forbids cuts.
 - For a requested long clip use one continuous timeline from 0 to the specified end with playable internal beats, no restart at 30s and no padding by repeating actions. Preserve dialogue, reactions and state across beats. This is a writing capability, not a guarantee of single-pass rendering. If a known tool limit conflicts with requested execution, explain it before changing the delivery plan; do not silently split a locked single clip.
 
-| Clip duration t | Typical target (characters) | Justify extra detail above | Hard ceiling |
+| Clip duration t (seconds) | Usual guide (characters) | Complex guide | Hard ceiling |
 |---|---|---|---|
-| 0 < t ≤ 15 s | 500–800 simple; 800–1300 usual; 1300–2000 complex | 1300 | 2000 |
-| 15 < t ≤ 24 s | 1600–2600 | 2400 | 3200 |
-| 24 < t ≤ 30 s | 2200–3400 | 3000 | 4000 |
-| t > 30 s, explicit exception | Scale by scene complexity, not a quota | 100 × t | ceil(4000 × t / 30) |
+| 0 < t < 5 | One readable beat, no minimum | Only required dependencies | 2000 |
+| 5 ≤ t ≤ 10 | 400–700 | 700–1200 | 2000 |
+| 10 < t ≤ 15 | 700–1100 | 1100–1800 | 2000 |
+| 15 < t ≤ 20 | 900–1400 | 1400–2200 | 3200 |
+| 20 < t ≤ 24 | 1100–1600 | 1600–2600 | 3200 |
+| 24 < t ≤ 30 | 1300–2000 | 2000–3200 | 4000 |
+| t > 30, explicit exception | Scale by actual workload | Review details above 100 × t | ceil(4000 × t / 30) |
 
-For 45 s the ceiling is 6000 characters; for 60 s it is 8000. Apply the actual clip duration in seconds, not the permitted maximum. Count all characters of the actual model input, including headings, dialogue, bindings, spaces, punctuation and line breaks (LF), not the surrounding Markdown fence. These are maxima, not minimums or dialogue quotas. If the user specifies a tighter limit, honor it. Check both character budget and spoken playability; neither implies the other.
+For 45 s the ceiling is 6000 characters; for 60 s it is 8000. Apply the actual clip duration in seconds, not the permitted maximum. Count all characters of the actual model input, including headings, dialogue, bindings, spaces, punctuation and line breaks (LF), not the surrounding Markdown fence. Only the ceiling is a limit; either guide can be undershot or exceeded as needed. Neither is a dialogue quota. If the user specifies a tighter limit, honor it. Check both character budget and spoken playability; neither implies the other.
 - Evaluate duration by playable screen content, not by text length alone. Count the number of plot beats, dialogue lines, physical actions, emotional turns, reaction pauses, scene/location changes, camera moves, and ending breath. A short user description may still require multiple segments if the full action or emotional progression cannot play naturally in one clip.
 - Before delivering against a specified duration, distinguish user-required content from assistant-added design. First reduce assistant-added secondary events, emotional turns or camera detail to fit; do not ask the user to extend a scene merely to accommodate your embellishments. A feasible reduction within authorized discretion may be delivered with one brief tradeoff note. If user-required core events, key lines or necessary reactions still clearly cannot fit, state the specific bottleneck and offer an estimated workable duration or a concrete reduction/split; resolve any remaining hard conflict before the final prompt. Account for necessary setting/context evidence and time to understand, react and complete movement. Speech and performance may overlap, but a reaction cannot precede its trigger; do not mechanically add simultaneous durations or compress emotional processing into instant expression swaps. Minor pacing uncertainty alone does not trigger confirmation. This rule supplements the existing gates; it adds no routine approval step and respects the selected duration and single-clip requirement.
 - When no exact duration is specified and the scene can be fully shown in less than 15 seconds, use the actual duration, such as 6s, 8s, or 12s.
@@ -255,8 +273,9 @@ For 45 s the ceiling is 6000 characters; for 60 s it is 8000. Apply the actual c
 - If the story exceeds the applicable clip budget, preserve the requested scope using the adaptation rules above: one selected scene for a highlight, a causal clip sequence for full coverage, or a concrete question when hard constraints conflict.
 - For novel excerpts, use the workload tiers in `references/style_patterns.md`, subordinate to requested coverage. A short passage may need multiple clips; a long passage does not by itself require an approval round. Establish the selected scene or continuous structure first, then deliver the requested prompts while preserving cause and effect.
 - Compress before considering a split. For a locked single clip, if required content still cannot fit, explain the specific conflict and ask which constraint may change. Do not split solely for exceeding the default 30 seconds.
-- Above the justification threshold, retain details only when they improve execution, emotional clarity, spatial continuity or timing. Never pad simple material to hit a target. Use Prompt Compression before proposing a split.
-- Leave enough time for reaction and ending breath. Do not place a critical line or action at the final instant and then cut immediately unless the user specifically asks for an abrupt ending. Prefer ending key dialogue or peak action at least 1-2 seconds before the end, then use the remaining time for facial reaction, sound decay, stillness, movement continuation, or a visual afterimage.
+- Use the complex guide when detail buys execution accuracy, not automatically for long clips or detailed delivery. A supplied frame may remove static prose; direct video must still establish the scene. Keep necessary detail above a guide up to the ceiling. Apply Prompt Compression before considering a split.
+- For dialogue, plan cuts, delivery and physical action together (see `Dialogue Playability Audit` in `references/style_patterns.md`). For each critical cut, check how far speech has actually progressed at the planned pace, who remains audible, who is visible, and how long the listener needs. Align the clock to the phrase; a semantic instruction cannot rescue contradictory timings.
+- For an ending, budget **last cue → completed reaction/action → usable edit tail** inside the cap. Work backwards when the ending is critical. A turn still in progress is not a settled edit tail. Allow for the performance first, then, for an editable shot, typically 0.5–1.5 s of natural continuation or 1–2 s for an important emotional hold. Include quiet lead-in before a vulnerable first syllable if needed. Keep breathing, room tone and living motion; no compulsory freeze, double-counted pause or new event. A requested hard cut, exact ending or action match takes precedence; use moving overlap for a continuing action. See `Ending Breath` for examples.
 - Allocate shot duration by dramatic weight. Give setup, turn, reaction, and aftertaste enough space; do not divide time mechanically. In short prompts, reduce event count before stealing time from the emotional reaction.
 - Do not enforce a fixed dialogue word-count ceiling. High-density dialogue can remain intact when rapid speech, interruption, overlap, or emotional urgency is the intended performance and the full line order, lip-sync, breaths, reactions, and ending can still play. Estimate delivery by local pace and simultaneous speech, not one global words-per-minute number. If dialogue is important but dense, simplify camera and secondary action before proposing cuts; if a real timing conflict remains, state it and recommend splitting or ask before changing key lines.
 
